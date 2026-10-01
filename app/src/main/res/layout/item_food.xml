@@ -1,0 +1,53 @@
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/card_background">
+
+    <TextView
+        android:id="@+id/food_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Food"
+        android:textSize="18sp"
+        android:fontFamily="@font/georgia_regular"
+        android:textColor="#333333"
+        android:paddingBottom="8dp" />
+
+    <ImageView
+        android:id="@+id/food_image"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:scaleType="centerCrop"
+        android:layout_marginBottom="12dp" />
+
+    <Spinner
+        android:id="@+id/spinner_input_type"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp" />
+
+    <EditText
+        android:id="@+id/et_food_amount"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter value"
+        android:background="@drawable/custom_edittext_background"
+        android:padding="12dp"
+        android:layout_marginBottom="12dp"
+        android:inputType="numberDecimal" />
+
+    <TextView
+        android:id="@+id/tv_nutrient_adjusted"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nutritional Info will appear here"
+        android:padding="12dp"
+        android:fontFamily="@font/georgia_regular"
+        android:background="#F2F2F2"
+        android:textColor="#666666"
+        android:layout_marginBottom="12dp" />
+</LinearLayout>

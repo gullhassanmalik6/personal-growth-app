@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="pink">#BA83DE</color>
+    <color name="card_bg">#5CE0A5AA</color>
+    <color name="background_color">#e0a5aa</color>
+    <color name="bg_color">#5FE0A5AA</color>
+    <color name="primaryColor">#007AFF</color>
+    <color name="purpleColor">#006175</color>
+
+    <color name="light_gray">#F9F9F9</color>
+    <color name="dark_gray">#555555</color>
+    <color name="blue_start">#6A85B6</color>
+    <color name="blue_end">#BAC8E0</color>
+    <color name="apple">#F17FFE</color>
+    <color name="dark_blue">#071333</color>
+
+    <color name="selected_day_color">#6200EE</color> <!-- Purple 500 -->
+    <color name="selected_day_text_color">#FFFFFF</color> <!-- White -->
+    <color name="unselected_day_text_color">#000000</color> <!-- Black -->
+
+
+        <color name="indigo_50">#C559F4</color>
+        <color name="indigo_600">#4F46E5</color>
+        <color name="indigo_700">#4338CA</color>
+        <color name="indigo_900">#312E81</color>
+        <color name="gray_50">#4A9FF4</color>
+        <color name="gray_200">#0453F0</color>
+        <color name="gray_600">#06D4ED</color>
+
+    <!-- res/values/colors.xml -->
+    <color name="orange_yellow">#FFA500</color>  <!-- Orange-Yellow -->
+    <color name="bright_green">#00FF00</color>   <!-- Bright Green -->
+
+        <!-- Add these colors for better iPhone-like appearance -->
+        <color name="iphone_light_gray">#F2F2F7</color>
+        <color name="iphone_dark_gray">#D1D1D6</color>
+
+    <!-- iPhone-like colors -->
+    <color name="iphone_text_black">#000000</color>
+    <color name="iphone_cell_bg">#F5F5F7</color>
+    <color name="iphone_border_gray">#E5E5EA</color>
+    <color name="iphone_highlight">#007AFF</color>
+
+    <!-- Gradient colors for events -->
+    <color name="gradient_start">#2C3E50</color>  <!-- Dark blue-gray -->
+    <color name="gradient_end">#4CA1AF</color>    <!-- Teal -->
+    
+    <!-- Samosa_Jazz inspired colors -->
+    <color name="samosa">#120012</color>
+    <color name="popular_offer_start_color">#D92E5E</color>
+    <color name="popular_offer_end_color">#8C1D5E</color>
+    <color name="buy_button_color">#3D124D</color>
+    <color name="personal_growth_primary">#8B5CF6</color>
+    <color name="personal_growth_secondary">#A855F7</color>
+</resources>

@@ -1,0 +1,145 @@
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@android:color/white">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Text Color Picker -->
+        <TextView
+            android:id="@+id/textColorLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Text Color"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/textColorPreview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Text Color Preview"
+            android:textSize="16sp"
+            android:textColor="@android:color/black"
+            android:padding="8dp"
+            android:background="@drawable/preview_background"
+            app:layout_constraintTop_toBottomOf="@id/textColorLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <com.skydoves.colorpickerview.ColorPickerView
+            android:id="@+id/textColorPicker"
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            app:layout_constraintTop_toBottomOf="@id/textColorPreview"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/backgroundColorLabel"
+            android:layout_marginTop="8dp" />
+
+        <!-- Background Color Picker -->
+        <TextView
+            android:id="@+id/backgroundColorLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Background Color"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/textColorPicker"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:id="@+id/backgroundColorPreview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Background Preview"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:padding="8dp"
+            android:background="@android:color/black"
+            app:layout_constraintTop_toBottomOf="@id/backgroundColorLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <com.skydoves.colorpickerview.ColorPickerView
+            android:id="@+id/backgroundColorPicker"
+            android:layout_width="0dp"
+            android:layout_height="200dp"
+            app:layout_constraintTop_toBottomOf="@id/backgroundColorPreview"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/textSizeLabel"
+            android:layout_marginTop="8dp" />
+
+        <!-- Text Size Slider -->
+        <TextView
+            android:id="@+id/textSizeLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Text Size"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            app:layout_constraintTop_toBottomOf="@id/backgroundColorPicker"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:id="@+id/textSizeValue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="16sp"
+            android:textSize="16sp"
+            android:textColor="@android:color/black"
+            android:padding="8dp"
+            app:layout_constraintTop_toBottomOf="@id/textSizeLabel"
+            app:layout_constraintStart_toStartOf="parent"
+            android:layout_marginTop="8dp" />
+
+        <SeekBar
+            android:id="@+id/textSizeSeekBar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:max="50"
+            android:progress="16"
+            app:layout_constraintTop_toBottomOf="@id/textSizeValue"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/applyButton"
+            android:layout_marginTop="8dp" />
+
+        <!-- Apply Button -->
+        <Button
+            android:id="@+id/applyButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@color/black"
+            android:text="Apply"
+            android:textColor="@android:color/white"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/textSizeSeekBar" />
+
+        <!-- Save Original Button -->
+        <Button
+            android:id="@+id/saveOriginalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:background="@color/black"
+            android:text="Save Original"
+            android:textColor="@android:color/white"
+            app:layout_constraintBottom_toBottomOf="@+id/applyButton"
+            app:layout_constraintStart_toEndOf="@+id/applyButton"
+            app:layout_constraintTop_toTopOf="@+id/applyButton" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.core.widget.NestedScrollView>

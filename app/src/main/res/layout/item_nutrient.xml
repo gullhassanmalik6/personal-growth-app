@@ -1,0 +1,32 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/tv_nutrient_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nutrient Name"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="#000000"/>
+
+    <TextView
+        android:id="@+id/tv_nutrient_amount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Amount"
+        android:textSize="14sp"
+        android:textColor="#757575"/>
+
+    <TextView
+        android:id="@+id/tv_food_sources"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Food Sources"
+        android:textSize="14sp"
+        android:textColor="#757575"/>
+</LinearLayout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <style name="EditTextStyle">
+            <item name="android:background">@drawable/table_cell_border</item>
+            <item name="android:gravity">center</item>
+            <item name="android:padding">8dp</item>
+            <item name="android:hint">Task</item>
+        </style>
+
+
+
+    <style name="CustomSeekBarStyle">
+        <item name="android:progressTint">@color/seekbar_progress_color</item>
+        <item name="android:thumbTint">@color/seekbar_progress_color</item>
+        <item name="android:trackTint">@color/seekbar_track_color</item>
+    </style>
+
+
+</resources>

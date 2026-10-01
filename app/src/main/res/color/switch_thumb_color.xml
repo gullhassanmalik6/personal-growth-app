@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#22c55e" android:state_checked="true"/>  <!-- Enabled and Checked -->
+    <item android:color="#BDBDBD" android:state_checked="false"/> <!-- Enabled and Unchecked -->
+    <item android:color="#757575"/>  <!-- Disabled (regardless of checked state) -->
+</selector>

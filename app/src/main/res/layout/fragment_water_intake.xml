@@ -1,0 +1,52 @@
+<!-- res/layout/fragment_water_tracker.xml -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#fec9a3"
+    android:padding="16dp">
+
+    <!-- Reminder Section -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Reminder"
+        android:textSize="18sp"
+        android:textStyle="bold" />
+
+    <!-- Time and Volume Selection -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="8dp">
+
+        <!-- Time Picker -->
+        <TimePicker
+            android:id="@+id/time_picker"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:timePickerMode="spinner" />
+
+        <!-- Volume Selection -->
+<!--        <NumberPicker-->
+<!--            android:id="@+id/volume_picker"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_weight="1"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:minValue="100"-->
+<!--            android:maxValue="1000"-->
+<!--            android:stepSize="100"-->
+<!--            android:wrapSelectorWheel="true" />-->
+    </LinearLayout>
+
+    <!-- Add Reminder Button -->
+    <Button
+        android:id="@+id/btn_add_reminder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Add Reminder" />
+</LinearLayout>

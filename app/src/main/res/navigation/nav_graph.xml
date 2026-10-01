@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.ghm.personalgrowth.Fragment.HomeFragment"
+        android:label="fragment_home"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_homeFragment_to_mainhomeFragment"
+            app:destination="@id/mainhomeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/mainhomeFragment"
+        android:name="com.ghm.personalgrowth.Fragment.MainhomeFragment"
+        android:label="fragment_mainhome"
+        tools:layout="@layout/fragment_mainhome" >
+        <action
+            android:id="@+id/action_mainhomeFragment_to_todo_mainFragment"
+            app:destination="@id/todo_mainFragment" />
+        <action
+            android:id="@+id/action_mainhomeFragment_to_goal_mainFragment"
+            app:destination="@id/goal_mainFragment" />
+        <action
+            android:id="@+id/action_mainhomeFragment_to_waterIntakeFragment"
+            app:destination="@id/waterIntakeFragment" />
+        <action
+            android:id="@+id/action_mainhomeFragment_to_fitnessDashboardFragment"
+            app:destination="@id/fitnessDashboardFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/todo_mainFragment"
+        android:name="com.ghm.personalgrowth.Fragment.Todo_mainFragment"
+        android:label="fragment_todo_main"
+        tools:layout="@layout/fragment_todo_main">
+        <argument
+            android:name="task_id"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_todo_mainFragment_to_todoCompleteTaskFragment"
+            app:destination="@id/todoCompleteTaskFragment" />
+        <action
+            android:id="@+id/action_todo_mainFragment_to_createTask_Fragment"
+            app:destination="@id/createTask_Fragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/updateDeleteTaskFragment"
+        android:name="com.ghm.personalgrowth.Fragment.UpdateDeleteTaskFragment"
+        android:label="Update Task"
+        tools:layout="@layout/fragment_update_delete_task">
+
+        <argument
+            android:name="task_id"
+            app:argType="integer" />
+    </fragment>
+
+
+
+    <fragment
+        android:id="@+id/goal_mainFragment"
+        android:name="com.ghm.personalgrowth.Fragment.Timetable_mainFragment"
+        android:label="fragment_goal_main"
+        tools:layout="@layout/fragment_timetable_main" >
+        <action
+            android:id="@+id/action_goal_mainFragment_to_create_timeTableFragment"
+            app:destination="@id/create_timeTableFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/foodImageRecognitionFragment"
+        android:name="com.ghm.personalgrowth.Fragment.FoodImageRecognitionFragment"
+        android:label="AI Food Scanner"
+        tools:layout="@layout/fragment_food_image_recognition" />
+    <fragment
+        android:id="@+id/fitnessDashboardFragment"
+        android:name="com.ghm.personalgrowth.Fragment.FitnessDashboardFragment"
+        android:label="Fitness Hub"
+        tools:layout="@layout/fragment_fitness_dashboard" >
+        <action
+            android:id="@+id/action_fitnessDashboardFragment_to_foodImageRecognitionFragment"
+            app:destination="@id/foodImageRecognitionFragment" />
+        <action
+            android:id="@+id/action_fitnessDashboardFragment_to_nutrientfrom_FoodFragment"
+            app:destination="@id/nutrientfrom_FoodFragment" />
+        <action
+            android:id="@+id/action_fitnessDashboardFragment_to_aiCoachFragment"
+            app:destination="@id/aiCoachFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/aiCoachFragment"
+        android:name="com.ghm.personalgrowth.Fragment.AICoachFragment"
+        android:label="AI Coach"
+        tools:layout="@layout/fragment_ai_coach" />
+
+    <fragment
+        android:id="@+id/createTask_Fragment"
+        android:name="com.ghm.personalgrowth.Fragment.CreateTask_Fragment"
+        android:label="fragment_create_task_"
+        tools:layout="@layout/fragment_create_task_">
+
+        <argument
+            android:name="task_id"
+            app:argType="integer"
+            android:defaultValue="-1" />
+    </fragment>
+    <fragment
+        android:id="@+id/create_timeTableFragment"
+        android:name="com.ghm.personalgrowth.Fragment.Create_timeTableFragment"
+        android:label="fragment_create_time_table"
+        tools:layout="@layout/fragment_create_time_table" >
+        <action
+            android:id="@+id/action_create_timeTableFragment_to_goal_mainFragment"
+            app:destination="@id/goal_mainFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/todoCompleteTaskFragment"
+        android:name="com.ghm.personalgrowth.Fragment.TodoCompleteTaskFragment"
+        android:label="fragment_todo_complete_task"
+        tools:layout="@layout/fragment_todo_complete_task" >
+        <action
+            android:id="@+id/action_todoCompleteTaskFragment_to_createTask_Fragment"
+            app:destination="@id/createTask_Fragment" />
+        <action
+            android:id="@+id/action_todoCompleteTaskFragment_to_updateDeleteTaskFragment"
+            app:destination="@id/updateDeleteTaskFragment" />
+    </fragment>
+    <action
+        android:id="@+id/action_todoFragment_to_mainhomeFragment"
+        app:destination="@id/mainhomeFragment" />
+    <fragment
+        android:id="@+id/waterIntakeFragment"
+        android:name="com.ghm.personalgrowth.Fragment.WaterIntakeFragment"
+        android:label="Water Reminder 💧"
+        tools:layout="@layout/fragment_water_reminder" />
+    <fragment
+        android:id="@+id/nutrientfrom_FoodFragment"
+        android:name="com.ghm.personalgrowth.Fragment.Nutrientfrom_FoodFragment"
+        android:label="fragment_nutrientfrom__food"
+        tools:layout="@layout/fragment_nutrientfrom__food" />
+    <fragment
+        android:id="@+id/todoFragment"
+        android:name="com.ghm.personalgrowth.Fragment.TodoFragment"
+        android:label="fragment_fitness"
+        tools:layout="@layout/fragment_fitness" />
+    <fragment
+        android:id="@+id/privacyPolicyFragment"
+        android:name="com.ghm.personalgrowth.Fragment.PrivacyPolicyFragment"
+        android:label="@string/privacy_policy"
+        tools:layout="@layout/fragment_privacy_policy" />
+</navigation>

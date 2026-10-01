@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F9F9"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Daily Tasks"
+            android:textSize="24sp"
+            android:textColor="#1A73E8"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <!-- Time Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_clock"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Clock Icon" />
+
+            <EditText
+                android:id="@+id/editTime"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Enter Time"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Monday Task Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Calendar Icon" />
+
+            <EditText
+                android:id="@+id/editMonday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Monday Task"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Tuesday Task Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Calendar Icon" />
+
+            <EditText
+                android:id="@+id/editTuesday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Tuesday Task"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Wednesday Task Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Calendar Icon" />
+
+            <EditText
+                android:id="@+id/editWednesday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Wednesday Task"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Thursday Task Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Calendar Icon" />
+
+            <EditText
+                android:id="@+id/editThursday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Thursday Task"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Friday Task Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Calendar Icon" />
+
+            <EditText
+                android:id="@+id/editFriday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Friday Task"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Saturday Task Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Calendar Icon" />
+
+            <EditText
+                android:id="@+id/editSaturday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Saturday Task"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Sunday Task Input -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/rounded_background">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_calendar"
+                android:layout_marginEnd="8dp"
+                android:contentDescription="Calendar Icon" />
+
+            <EditText
+                android:id="@+id/editSunday"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Sunday Task"
+                android:background="@null"
+                android:fontFamily="sans-serif"
+                android:textColor="#555555" />
+        </LinearLayout>
+
+        <!-- Save Button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Save"
+            android:background="@drawable/gradient_button"
+            android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-medium"
+            android:padding="12dp"
+            android:layout_marginTop="24dp"
+            android:elevation="4dp" />
+    </LinearLayout>
+</ScrollView>

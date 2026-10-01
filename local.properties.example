@@ -1,0 +1,11 @@
+## Copy to local.properties and fill in your keys.
+## Never commit local.properties with real secrets.
+
+sdk.dir=C\:\\Users\\YOUR_USER\\AppData\\Local\\Android\\Sdk
+
+OPENAI_API_KEY=
+PEXELS_API_KEY=
+EDAMAM_APP_ID=
+EDAMAM_APP_KEY=
+# Public HTTPS URL required by Play Console Data safety / Privacy policy field
+PRIVACY_POLICY_URL=https://YOUR_USERNAME.github.io/personalgrowth-privacy/
