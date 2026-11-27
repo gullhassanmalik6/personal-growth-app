@@ -16,8 +16,4 @@
         android:id="@+id/navWellness"
         android:icon="@drawable/ic_drawer_wellness"
         android:title="@string/nav_wellness" />
-    <item
-        android:id="@+id/navProfile"
-        android:icon="@drawable/ic_onboarding_person"
-        android:title="@string/nav_profile" />
 </menu>

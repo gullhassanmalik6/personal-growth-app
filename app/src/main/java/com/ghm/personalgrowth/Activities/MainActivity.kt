@@ -97,6 +97,12 @@ class MainActivity : AppCompatActivity() {
                 navController.navigate(R.id.communityFragment, null, options)
             }
         }
+        findViewById<View>(R.id.menuProfile).setOnClickListener {
+            drawerLayout.closeDrawer(GravityCompat.START)
+            if (navController.currentDestination?.id != R.id.profileHubFragment) {
+                navController.navigate(R.id.profileHubFragment, null, options)
+            }
+        }
         findViewById<View>(R.id.menuWater).setOnClickListener {
             drawerLayout.closeDrawer(GravityCompat.START)
             val args = Bundle().apply {
@@ -188,7 +194,6 @@ class MainActivity : AppCompatActivity() {
                 R.id.navPlan -> R.id.planHubFragment
                 R.id.navFitness -> R.id.fitnessDashboardFragment
                 R.id.navWellness -> R.id.wellnessHubFragment
-                R.id.navProfile -> R.id.profileHubFragment
                 else -> return@setOnItemSelectedListener false
             }
             if (navController.currentDestination?.id != destination) {
@@ -206,7 +211,6 @@ class MainActivity : AppCompatActivity() {
             R.id.wellnessHubFragment,
             R.id.sleepDashboardFragment,
             R.id.habitsDashboardFragment -> R.id.navWellness
-            R.id.profileHubFragment -> R.id.navProfile
             else -> null
         }
     }

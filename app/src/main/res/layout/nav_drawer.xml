@@ -63,6 +63,19 @@
                 android:drawableStart="@drawable/ic_nav_community" />
 
             <TextView
+                android:id="@+id/menuProfile"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="16dp"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="14dp"
+                android:text="@string/nav_profile"
+                android:textColor="@color/pg_navy"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/ic_onboarding_person" />
+
+            <TextView
                 android:id="@+id/menuWater"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
