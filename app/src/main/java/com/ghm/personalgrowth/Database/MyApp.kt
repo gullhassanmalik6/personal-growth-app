@@ -24,7 +24,6 @@ class MyApp : Application() {
     /** Compatibility aliases — all point at the unified DB. */
     val taskDatabase: FitnessDatabase get() = fitnessDatabase
     val timetableDatabase: FitnessDatabase get() = fitnessDatabase
-    val waterIntakeDatabase: FitnessDatabase get() = fitnessDatabase
 
     override fun onCreate() {
         super.onCreate()

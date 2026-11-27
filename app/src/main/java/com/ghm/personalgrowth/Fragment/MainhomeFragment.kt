@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.ghm.personalgrowth.Activities.MainActivity
 import com.ghm.personalgrowth.Database.MyApp
 import com.ghm.personalgrowth.Database.Task
 import com.ghm.personalgrowth.R
@@ -123,6 +124,9 @@ class MainhomeFragment : Fragment() {
     private fun bindClicks() {
         binding.avatarImage.setOnClickListener {
             findNavController().navigate(R.id.profileHubFragment)
+        }
+        binding.menuButton.setOnClickListener {
+            (activity as? MainActivity)?.openDrawer()
         }
         binding.bellButton.setOnClickListener {
             findNavController().navigate(R.id.remindersFragment)

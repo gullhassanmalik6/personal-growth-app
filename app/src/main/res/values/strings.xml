@@ -135,6 +135,7 @@
     <string name="coming_soon">This feature is coming soon.</string>
     <string name="feature_not_ready">This section is not ready yet.</string>
     <string name="menu">Menu</string>
+    <string name="back">Back</string>
     <string name="share_app_message">I\'m using Personal Growth to track tasks, fitness, and habits. Check it out!</string>
     <string name="share_app_chooser">Share via</string>
     <string name="notification_permission_rationale">Notifications help remind you about tasks, water, and schedule events.</string>
@@ -687,6 +688,9 @@
     <string name="community_challenge_kicker">THIS WEEK</string>
     <string name="community_challenge_title">7-Day Consistency</string>
     <string name="community_challenge_body">Show up once a day. A workout, a meal log, or a glass of water all count.</string>
+    <string name="community_firebase_note">Membership is saved on this phone for now. Shared community data will move to Firebase later.</string>
+    <string name="drawer_open">Open menu</string>
+    <string name="drawer_close">Close menu</string>
     <string name="nav_profile">Profile</string>
     <string name="insights_title">Insights</string>
     <string name="insights_subtitle">A few ideas based on your goals and daily activity.</string>

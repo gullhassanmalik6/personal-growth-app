@@ -65,6 +65,16 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
+            <ImageView
+                android:id="@+id/menuButton"
+                android:layout_width="@dimen/pg_icon_button"
+                android:layout_height="@dimen/pg_icon_button"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_home_icon_button"
+                android:contentDescription="@string/drawer_open"
+                android:padding="@dimen/pg_space_md"
+                android:src="@drawable/ic_plan_dots" />
+
             <FrameLayout
                 android:layout_width="@dimen/pg_icon_button"
                 android:layout_height="@dimen/pg_icon_button">

@@ -18,20 +18,7 @@
         android:id="@+id/mainhomeFragment"
         android:name="com.ghm.personalgrowth.Fragment.MainhomeFragment"
         android:label="fragment_mainhome"
-        tools:layout="@layout/fragment_mainhome" >
-        <action
-            android:id="@+id/action_mainhomeFragment_to_todo_mainFragment"
-            app:destination="@id/todo_mainFragment" />
-        <action
-            android:id="@+id/action_mainhomeFragment_to_goal_mainFragment"
-            app:destination="@id/goal_mainFragment" />
-        <action
-            android:id="@+id/action_mainhomeFragment_to_fitnessDashboardFragment"
-            app:destination="@id/fitnessDashboardFragment" />
-        <action
-            android:id="@+id/action_mainhomeFragment_to_aiCoachFragment"
-            app:destination="@id/aiCoachFragment" />
-    </fragment>
+        tools:layout="@layout/fragment_mainhome" />
 
     <fragment
         android:id="@+id/planHubFragment"
@@ -77,17 +64,11 @@
             android:defaultValue="0"
             app:argType="integer" />
         <action
-            android:id="@+id/action_fitnessDashboardFragment_to_todo_mainFragment"
-            app:destination="@id/todo_mainFragment" />
-        <action
             android:id="@+id/action_fitnessDashboardFragment_to_foodImageRecognitionFragment"
             app:destination="@id/foodImageRecognitionFragment" />
         <action
             android:id="@+id/action_fitnessDashboardFragment_to_nutrientfrom_FoodFragment"
             app:destination="@id/nutrientfrom_FoodFragment" />
-        <action
-            android:id="@+id/action_fitnessDashboardFragment_to_aiCoachFragment"
-            app:destination="@id/aiCoachFragment" />
     </fragment>
     <fragment
         android:id="@+id/aiCoachFragment"
@@ -155,4 +136,9 @@
         android:name="com.ghm.personalgrowth.Fragment.ProfileHubFragment"
         android:label="@string/nav_profile"
         tools:layout="@layout/fragment_profile_hub" />
+    <fragment
+        android:id="@+id/communityFragment"
+        android:name="com.ghm.personalgrowth.Fragment.CommunityFragment"
+        android:label="@string/community_title"
+        tools:layout="@layout/fragment_community" />
 </navigation>
