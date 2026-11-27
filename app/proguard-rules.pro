@@ -19,9 +19,6 @@
 -keep @androidx.room.Entity class *
 -dontwarn androidx.room.paging.**
 
-# MPAndroidChart
--keep class com.github.mikephil.charting.** { *; }
-
 # Glide
 -keep public class * implements com.bumptech.glide.module.GlideModule
 -keep class * extends com.bumptech.glide.module.AppGlideModule { <init>(...); }

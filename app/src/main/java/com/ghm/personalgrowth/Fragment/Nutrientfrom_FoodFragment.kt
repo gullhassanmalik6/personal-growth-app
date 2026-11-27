@@ -57,6 +57,18 @@ class Nutrientfrom_FoodFragment : Fragment() {
         setupTabButtons()
         setupSearchSection()
         setupManualSection()
+        applyEdamamAvailability()
+    }
+
+    private fun applyEdamamAvailability() {
+        val available = ApiConfig.hasEdamamKeys()
+        binding.edamamUnavailableBanner.visibility = if (available) View.GONE else View.VISIBLE
+        binding.btnSearchFood.isEnabled = available
+        binding.btnSearchFood.alpha = if (available) 1f else 0.45f
+        binding.etSearchFood.isEnabled = available
+        if (!available) {
+            switchToMode(Mode.MANUAL)
+        }
     }
 
     private fun setupRecyclerView() {
@@ -86,24 +98,24 @@ class Nutrientfrom_FoodFragment : Fragment() {
                 binding.sectionSearch.visibility = View.VISIBLE
                 binding.sectionManual.visibility = View.GONE
                 binding.btnTabSearch.apply {
-                    setBackgroundResource(R.drawable.gradient_button)
+                    setBackgroundResource(R.drawable.bg_fitness_tab_on)
                     setTextColor(Color.WHITE)
                 }
                 binding.btnTabManual.apply {
-                    setBackgroundResource(R.drawable.bg_quick_add_button)
-                    setTextColor(Color.parseColor("#555555"))
+                    setBackgroundResource(0)
+                    setTextColor(resources.getColor(R.color.pg_navy, null))
                 }
             }
             Mode.MANUAL -> {
                 binding.sectionSearch.visibility = View.GONE
                 binding.sectionManual.visibility = View.VISIBLE
                 binding.btnTabManual.apply {
-                    setBackgroundResource(R.drawable.gradient_button)
+                    setBackgroundResource(R.drawable.bg_fitness_tab_on)
                     setTextColor(Color.WHITE)
                 }
                 binding.btnTabSearch.apply {
-                    setBackgroundResource(R.drawable.bg_quick_add_button)
-                    setTextColor(Color.parseColor("#555555"))
+                    setBackgroundResource(0)
+                    setTextColor(resources.getColor(R.color.pg_navy, null))
                 }
             }
         }
@@ -182,20 +194,36 @@ class Nutrientfrom_FoodFragment : Fragment() {
 
     private fun fetchFoodData(foodName: String) {
         if (!ApiConfig.hasEdamamKeys()) {
+            com.ghm.personalgrowth.utils.UiStateViews.showError(
+                errorRoot = binding.nutritionErrorState.root,
+                title = getString(R.string.edamam_keys_missing),
+                body = getString(R.string.edamam_keys_missing_detail)
+            )
             Toast.makeText(requireContext(), getString(R.string.edamam_keys_missing), Toast.LENGTH_LONG).show()
             return
         }
+        com.ghm.personalgrowth.utils.UiStateViews.hideAll(
+            emptyRoot = null,
+            loadingRoot = null,
+            errorRoot = binding.nutritionErrorState.root
+        )
         foodRepository.getFoodData(foodName, appId, appKey) { response ->
             activity?.runOnUiThread {
                 if (response != null && response.hints.isNotEmpty()) {
                     foodAdapter = FoodAdapter(response.hints)
                     binding.recyclerViewFood.adapter = foodAdapter
+                    com.ghm.personalgrowth.utils.UiStateViews.hideAll(
+                        emptyRoot = null,
+                        loadingRoot = null,
+                        errorRoot = binding.nutritionErrorState.root
+                    )
                 } else {
-                    Toast.makeText(
-                        requireContext(),
-                        "No results found for \"$foodName\"",
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    com.ghm.personalgrowth.utils.UiStateViews.showError(
+                        errorRoot = binding.nutritionErrorState.root,
+                        title = getString(R.string.state_empty_title),
+                        body = getString(R.string.state_empty_body),
+                        onRetry = { fetchFoodData(foodName) }
+                    )
                 }
             }
         }

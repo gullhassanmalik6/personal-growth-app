@@ -42,15 +42,33 @@ class AICoachFragment : Fragment() {
         viewModel = ViewModelProvider(this, factory)[FitnessViewModel::class.java]
         
         setupClickListeners()
-        if (!ApiConfig.hasOpenAiKey()) {
-            binding.tvDailyMotivation.text = getString(R.string.ai_unavailable)
-        } else {
+        applyAiAvailability()
+    }
+
+    private fun applyAiAvailability() {
+        val available = ApiConfig.hasOpenAiKey()
+        binding.aiUnavailableBanner.visibility = if (available) View.GONE else View.VISIBLE
+        val alpha = if (available) 1f else 0.45f
+        listOf(
+            binding.btnRefreshMotivation,
+            binding.btnWorkoutRecommendations,
+            binding.btnMealPlan,
+            binding.btnProgressAnalysis,
+            binding.btnExerciseTips
+        ).forEach {
+            it.isEnabled = available
+            it.alpha = alpha
+        }
+        if (available) {
             loadDailyMotivation()
+        } else {
+            binding.tvDailyMotivation.text = getString(R.string.ai_unavailable)
         }
     }
 
     private fun ensureAiAvailable(): Boolean {
         if (ApiConfig.hasOpenAiKey()) return true
+        binding.aiUnavailableBanner.visibility = View.VISIBLE
         Toast.makeText(requireContext(), getString(R.string.ai_unavailable), Toast.LENGTH_LONG).show()
         return false
     }
@@ -78,18 +96,29 @@ class AICoachFragment : Fragment() {
     }
     
     private fun loadDailyMotivation() {
-        binding.tvDailyMotivation.text = "Loading your personalized message..."
-        
+        binding.tvDailyMotivation.text = getString(R.string.ai_coach_thinking)
+        com.ghm.personalgrowth.utils.UiStateViews.hideAll(
+            emptyRoot = null,
+            loadingRoot = null,
+            errorRoot = binding.aiErrorState.root
+        )
+
         lifecycleScope.launch {
             try {
                 val motivation = AICoachHelper.getMotivationalCoaching(
-                    daysTracked = 7, // TODO: Calculate from database
-                    goalsAchieved = 3,
-                    currentStreak = 5
+                    daysTracked = 0,
+                    goalsAchieved = 0,
+                    currentStreak = 0
                 )
                 binding.tvDailyMotivation.text = motivation
             } catch (e: Exception) {
-                binding.tvDailyMotivation.text = "You're doing great! Keep up the amazing work! 💪"
+                binding.tvDailyMotivation.text = getString(R.string.ai_coach_motivation_placeholder)
+                com.ghm.personalgrowth.utils.UiStateViews.showError(
+                    errorRoot = binding.aiErrorState.root,
+                    title = getString(R.string.state_error_title),
+                    body = getString(R.string.state_error_body),
+                    onRetry = { loadDailyMotivation() }
+                )
             }
         }
     }
@@ -115,7 +144,7 @@ class AICoachFragment : Fragment() {
                 showRecommendationDialog("💪 Workout Plan", recommendations)
             } catch (e: Exception) {
                 showLoading(false)
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                showAiError { getWorkoutRecommendations() }
             }
         }
     }
@@ -147,7 +176,7 @@ class AICoachFragment : Fragment() {
                 showRecommendationDialog("🍽️ Meal Plan", mealPlan)
             } catch (e: Exception) {
                 showLoading(false)
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                showAiError { getMealPlan() }
             }
         }
     }
@@ -164,15 +193,15 @@ class AICoachFragment : Fragment() {
                 val analysis = AICoachHelper.analyzeWeeklyProgress(
                     avgCalories = avgCalories,
                     avgProtein = avgProtein,
-                    workoutDays = 3, // TODO: Calculate from database
-                    avgSleep = 7.5,
+                    workoutDays = 0,
+                    avgSleep = 0.0,
                     weightChange = 0.0
                 )
                 showLoading(false)
                 showRecommendationDialog("📊 Weekly Progress Analysis", analysis)
             } catch (e: Exception) {
                 showLoading(false)
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                showAiError { analyzeProgress() }
             }
         }
     }
@@ -206,9 +235,19 @@ class AICoachFragment : Fragment() {
                 showRecommendationDialog("🏋️ $exerciseName - Form Tips", tips)
             } catch (e: Exception) {
                 showLoading(false)
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                showAiError { getExerciseTips(exerciseName) }
             }
         }
+    }
+
+    private fun showAiError(onRetry: () -> Unit) {
+        com.ghm.personalgrowth.utils.UiStateViews.showError(
+            errorRoot = binding.aiErrorState.root,
+            loadingRoot = binding.loadingLayout.root,
+            title = getString(R.string.state_error_title),
+            body = getString(R.string.state_error_body),
+            onRetry = onRetry
+        )
     }
     
     private fun showRecommendationDialog(title: String, content: String) {
@@ -231,7 +270,18 @@ class AICoachFragment : Fragment() {
     }
     
     private fun showLoading(show: Boolean) {
-        binding.loadingLayout.visibility = if (show) View.VISIBLE else View.GONE
+        if (show) {
+            com.ghm.personalgrowth.utils.UiStateViews.showLoading(
+                loadingRoot = binding.loadingLayout.root,
+                errorRoot = binding.aiErrorState.root
+            )
+        } else {
+            com.ghm.personalgrowth.utils.UiStateViews.hideAll(
+                emptyRoot = null,
+                loadingRoot = binding.loadingLayout.root,
+                errorRoot = null
+            )
+        }
     }
     
     override fun onDestroyView() {

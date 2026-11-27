@@ -1,53 +1,62 @@
 package com.ghm.personalgrowth.Activities
 
 import android.Manifest
-import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.View
-import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
-import androidx.core.view.GravityCompat
-import androidx.drawerlayout.widget.DrawerLayout
+import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.ghm.personalgrowth.Database.MyApp
+import com.ghm.personalgrowth.Fragment.HomeFragment
 import com.ghm.personalgrowth.R
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var drawerLayout: DrawerLayout
     private lateinit var bottomNavigationView: BottomNavigationView
+    private var adjustingNav = false
 
     private val notificationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { /* user choice respected */ }
+
+    private val activityRecognitionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) startStepCountingIfPossible()
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
         bottomNavigationView = findViewById(R.id.bottom_navigation)
-        drawerLayout = findViewById(R.id.drawer_layout)
 
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
+        val graph = navController.navInflater.inflate(R.navigation.nav_graph)
+        if (getSharedPreferences(HomeFragment.PREFS, MODE_PRIVATE).getBoolean("completed", false)) {
+            graph.setStartDestination(R.id.mainhomeFragment)
+        }
+        navController.graph = graph
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            bottomNavigationView.visibility = when (destination.id) {
-                R.id.homeFragment,
-                R.id.privacyPolicyFragment -> View.GONE
-                else -> View.VISIBLE
+            val tabId = tabFor(destination.id)
+            bottomNavigationView.visibility = if (tabId == null) View.GONE else View.VISIBLE
+            if (tabId != null && bottomNavigationView.selectedItemId != tabId) {
+                adjustingNav = true
+                bottomNavigationView.selectedItemId = tabId
+                adjustingNav = false
             }
         }
 
         requestNotificationPermissionIfNeeded()
-        setupDrawer(navController)
+        requestActivityRecognitionIfNeeded()
         setupBottomNav(navController)
-        setupBackPress()
     }
 
     private fun requestNotificationPermissionIfNeeded() {
@@ -62,90 +71,63 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupDrawer(navController: androidx.navigation.NavController) {
-        findViewById<View>(R.id.menuProfile).setOnClickListener {
-            navController.navigate(R.id.fitnessDashboardFragment)
-            drawerLayout.closeDrawer(GravityCompat.START)
-        }
-        findViewById<View>(R.id.menuSettings).setOnClickListener {
-            navController.navigate(R.id.privacyPolicyFragment)
-            drawerLayout.closeDrawer(GravityCompat.START)
-        }
-        findViewById<View>(R.id.menuPrivacyPolicy).setOnClickListener {
-            navController.navigate(R.id.privacyPolicyFragment)
-            drawerLayout.closeDrawer(GravityCompat.START)
-        }
-        findViewById<View>(R.id.menuWaterReminder).setOnClickListener {
-            navController.navigate(R.id.waterIntakeFragment)
-            drawerLayout.closeDrawer(GravityCompat.START)
-        }
-        findViewById<View>(R.id.menuShareApp).setOnClickListener {
-            val send = Intent(Intent.ACTION_SEND).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TEXT, getString(R.string.share_app_message))
+    private fun requestActivityRecognitionIfNeeded() {
+        val app = application as MyApp
+        if (!app.stepCounterHelper.isStepCounterAvailable()) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.ACTIVITY_RECOGNITION
+            ) == PackageManager.PERMISSION_GRANTED
+            if (granted) {
+                startStepCountingIfPossible()
+            } else {
+                activityRecognitionLauncher.launch(Manifest.permission.ACTIVITY_RECOGNITION)
             }
-            startActivity(Intent.createChooser(send, getString(R.string.share_app_chooser)))
-            drawerLayout.closeDrawer(GravityCompat.START)
+        } else {
+            startStepCountingIfPossible()
         }
-        findViewById<View>(R.id.menuRateUs).setOnClickListener {
-            try {
-                startActivity(
-                    Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("market://details?id=$packageName")
-                    )
-                )
-            } catch (_: Exception) {
-                startActivity(
-                    Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("https://play.google.com/store/apps/details?id=$packageName")
-                    )
-                )
-            }
-            drawerLayout.closeDrawer(GravityCompat.START)
+    }
+
+    private fun startStepCountingIfPossible() {
+        val app = application as MyApp
+        if (app.stepCounterHelper.isStepCounterAvailable()) {
+            app.stepCounterHelper.startCounting()
         }
     }
 
     private fun setupBottomNav(navController: androidx.navigation.NavController) {
+        val options = NavOptions.Builder()
+            .setLaunchSingleTop(true)
+            .setPopUpTo(R.id.mainhomeFragment, false)
+            .build()
         bottomNavigationView.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.homeFragment -> {
-                    navController.navigate(R.id.mainhomeFragment)
-                    true
-                }
-                R.id.searchFragment -> {
-                    navController.navigate(R.id.todo_mainFragment)
-                    true
-                }
-                R.id.notificationsFragment -> {
-                    navController.navigate(R.id.goal_mainFragment)
-                    true
-                }
-                R.id.profileFragment -> {
-                    navController.navigate(R.id.fitnessDashboardFragment)
-                    true
-                }
-                else -> false
+            if (adjustingNav) return@setOnItemSelectedListener true
+            val destination = when (item.itemId) {
+                R.id.navHome -> R.id.mainhomeFragment
+                R.id.navPlan -> R.id.planHubFragment
+                R.id.navFitness -> R.id.fitnessDashboardFragment
+                R.id.navWellness -> R.id.wellnessHubFragment
+                R.id.navProfile -> R.id.profileHubFragment
+                else -> return@setOnItemSelectedListener false
             }
+            if (navController.currentDestination?.id != destination) {
+                navController.navigate(destination, null, options)
+            }
+            true
         }
     }
 
-    private fun setupBackPress() {
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                } else {
-                    isEnabled = false
-                    onBackPressedDispatcher.onBackPressed()
-                    isEnabled = true
-                }
-            }
-        })
-    }
-
-    fun openDrawer() {
-        drawerLayout.openDrawer(GravityCompat.START)
+    private fun tabFor(destinationId: Int): Int? {
+        return when (destinationId) {
+            R.id.mainhomeFragment -> R.id.navHome
+            R.id.planHubFragment, R.id.todo_mainFragment, R.id.goal_mainFragment -> R.id.navPlan
+            R.id.fitnessDashboardFragment -> R.id.navFitness
+            R.id.wellnessHubFragment,
+            R.id.sleepDashboardFragment,
+            R.id.habitsDashboardFragment -> R.id.navWellness
+            R.id.profileHubFragment -> R.id.navProfile
+            else -> null
+        }
     }
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="#FFC107" android:state_enabled="true"/>  <!-- Enabled -->
-    <item android:color="#BDBDBD"/>  <!-- Disabled -->
+    <item android:color="@color/pg_track" android:state_enabled="true" />
+    <item android:color="@color/pg_stroke" />
 </selector>

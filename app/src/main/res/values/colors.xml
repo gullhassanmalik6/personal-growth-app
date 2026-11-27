@@ -1,57 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Design system (source of truth) -->
+    <color name="pg_bg">#F5F8FD</color>
+    <color name="pg_surface">#FFFFFF</color>
+    <color name="pg_navy">#122033</color>
+    <color name="pg_blue">#2F6BFF</color>
+    <color name="pg_text">#5E6A7D</color>
+    <color name="pg_muted">#8B95A5</color>
+    <color name="pg_track">#E4E9F2</color>
+    <color name="pg_stroke">#EEF2F7</color>
+    <color name="pg_danger">#DC2626</color>
+    <color name="pg_danger_bg">#FFEBEE</color>
+    <color name="pg_warning_bg">#FFF3E0</color>
+    <color name="pg_warning_text">#E65100</color>
+    <color name="pg_success">#22C55E</color>
+    <color name="pg_success_dark">#16A34A</color>
+    <color name="pg_success_bg">#E7F8EF</color>
+    <color name="pg_success_soft">#DCFCE7</color>
+    <color name="pg_soft">#E6EDF5</color>
+    <color name="pg_canvas">#F7F9FC</color>
+    <color name="pg_soft_blue">#DBEAFE</color>
+    <color name="pg_soft_blue_fill">#E6F0FF</color>
+    <color name="pg_sky">#3B82F6</color>
+    <color name="pg_sky_bright">#38BDF8</color>
+    <color name="pg_sky_soft">#93C5FD</color>
+    <color name="pg_sky_dark">#1D4ED8</color>
+    <color name="pg_sky_light">#60A5FA</color>
+    <color name="pg_amber">#F59E0B</color>
+    <color name="pg_amber_soft">#FFEDD5</color>
+    <color name="pg_orange">#F97316</color>
+    <color name="pg_orange_dark">#EA580C</color>
+    <color name="pg_purple">#8B5CF6</color>
+    <color name="pg_purple_dark">#7C3AED</color>
+    <color name="pg_purple_soft">#EDE9FE</color>
+    <color name="pg_purple_muted">#C4B5FD</color>
+    <color name="pg_indigo">#6366F1</color>
+    <color name="pg_rose">#F43F5E</color>
+    <color name="pg_rose_dark">#E11D48</color>
+    <color name="pg_rose_soft">#FCE7F3</color>
+    <color name="pg_pink">#EC4899</color>
+    <color name="pg_red">#EF4444</color>
+    <color name="pg_red_soft">#FEE2E2</color>
+    <color name="pg_yellow_soft">#FEF3C7</color>
+    <color name="pg_blue_dark">#2563EB</color>
+    <color name="pg_slate">#CBD5E1</color>
+    <color name="pg_warm_tint">#FFF4E8</color>
+    <color name="pg_chip_bg">#EAF1FF</color>
+    <color name="pg_border_soft">#E6ECF4</color>
+
+    <!-- Semantic aliases used by layouts -->
+    <color name="onboarding_bg">@color/pg_bg</color>
+    <color name="onboarding_navy">@color/pg_navy</color>
+    <color name="onboarding_blue">@color/pg_blue</color>
+    <color name="onboarding_text">@color/pg_text</color>
+    <color name="onboarding_muted">@color/pg_muted</color>
+    <color name="onboarding_track">@color/pg_track</color>
+    <color name="onboarding_card">@color/pg_surface</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="pink">#BA83DE</color>
-    <color name="card_bg">#5CE0A5AA</color>
-    <color name="background_color">#e0a5aa</color>
-    <color name="bg_color">#5FE0A5AA</color>
-    <color name="primaryColor">#007AFF</color>
-    <color name="purpleColor">#006175</color>
 
-    <color name="light_gray">#F9F9F9</color>
-    <color name="dark_gray">#555555</color>
-    <color name="blue_start">#6A85B6</color>
-    <color name="blue_end">#BAC8E0</color>
-    <color name="apple">#F17FFE</color>
-    <color name="dark_blue">#071333</color>
+    <!-- Goal accents (kept intentional) -->
+    <color name="goal_lose_bg">#E7F8EF</color>
+    <color name="goal_lose_accent">#22C55E</color>
+    <color name="goal_muscle_bg">#FFF6E6</color>
+    <color name="goal_muscle_accent">#F59E0B</color>
+    <color name="goal_fitness_bg">#E7F1FF</color>
+    <color name="goal_fitness_accent">#3B82F6</color>
+    <color name="goal_sleep_bg">#F1ECFF</color>
+    <color name="goal_sleep_accent">#8B5CF6</color>
+    <color name="goal_habits_bg">#FDECEF</color>
+    <color name="goal_habits_accent">#F43F5E</color>
+    <color name="goal_focus_bg">#EEF2FF</color>
+    <color name="goal_focus_accent">#6366F1</color>
 
-    <color name="selected_day_color">#6200EE</color> <!-- Purple 500 -->
-    <color name="selected_day_text_color">#FFFFFF</color> <!-- White -->
-    <color name="unselected_day_text_color">#000000</color> <!-- Black -->
+    <!-- Splash (marketing surface) -->
+    <color name="splash_sky">#0E4A86</color>
+    <color name="splash_cyan">#3AD7E8</color>
+    <color name="splash_card">#E6142236</color>
+    <color name="splash_card_stroke">#33FFFFFF</color>
+    <color name="splash_text_muted">#D5DEEA</color>
+    <color name="splash_icon_green">#22C55E</color>
+    <color name="splash_icon_purple">#8B5CF6</color>
+    <color name="splash_icon_blue">#3B82F6</color>
+    <color name="splash_icon_orange">#F5A524</color>
+    <color name="splash_sign_in">#67E7F2</color>
+    <color name="splash_button_start">#3EC8FF</color>
+    <color name="splash_button_center">#5A6BFF</color>
+    <color name="splash_button_end">#D14BFF</color>
 
-
-        <color name="indigo_50">#C559F4</color>
-        <color name="indigo_600">#4F46E5</color>
-        <color name="indigo_700">#4338CA</color>
-        <color name="indigo_900">#312E81</color>
-        <color name="gray_50">#4A9FF4</color>
-        <color name="gray_200">#0453F0</color>
-        <color name="gray_600">#06D4ED</color>
-
-    <!-- res/values/colors.xml -->
-    <color name="orange_yellow">#FFA500</color>  <!-- Orange-Yellow -->
-    <color name="bright_green">#00FF00</color>   <!-- Bright Green -->
-
-        <!-- Add these colors for better iPhone-like appearance -->
-        <color name="iphone_light_gray">#F2F2F7</color>
-        <color name="iphone_dark_gray">#D1D1D6</color>
-
-    <!-- iPhone-like colors -->
-    <color name="iphone_text_black">#000000</color>
-    <color name="iphone_cell_bg">#F5F5F7</color>
-    <color name="iphone_border_gray">#E5E5EA</color>
-    <color name="iphone_highlight">#007AFF</color>
-
-    <!-- Gradient colors for events -->
-    <color name="gradient_start">#2C3E50</color>  <!-- Dark blue-gray -->
-    <color name="gradient_end">#4CA1AF</color>    <!-- Teal -->
-    
-    <!-- Samosa_Jazz inspired colors -->
-    <color name="samosa">#120012</color>
-    <color name="popular_offer_start_color">#D92E5E</color>
-    <color name="popular_offer_end_color">#8C1D5E</color>
-    <color name="buy_button_color">#3D124D</color>
-    <color name="personal_growth_primary">#8B5CF6</color>
-    <color name="personal_growth_secondary">#A855F7</color>
+    <!-- Legacy tokens remapped to design system (do not use in new UI) -->
+    <color name="pink">@color/pg_blue</color>
+    <color name="card_bg">@color/pg_surface</color>
+    <color name="background_color">@color/pg_bg</color>
+    <color name="bg_color">@color/pg_bg</color>
+    <color name="primaryColor">@color/pg_blue</color>
+    <color name="purpleColor">@color/pg_navy</color>
+    <color name="light_gray">@color/pg_bg</color>
+    <color name="dark_gray">@color/pg_navy</color>
+    <color name="blue_start">@color/pg_blue</color>
+    <color name="blue_end">@color/pg_track</color>
+    <color name="apple">@color/goal_habits_accent</color>
+    <color name="dark_blue">@color/pg_navy</color>
+    <color name="selected_day_color">@color/pg_blue</color>
+    <color name="selected_day_text_color">@color/white</color>
+    <color name="unselected_day_text_color">@color/pg_navy</color>
+    <color name="indigo_50">@color/goal_sleep_accent</color>
+    <color name="indigo_600">@color/pg_blue</color>
+    <color name="indigo_700">@color/pg_navy</color>
+    <color name="indigo_900">@color/pg_navy</color>
+    <color name="gray_50">@color/pg_blue</color>
+    <color name="gray_200">@color/pg_blue</color>
+    <color name="gray_600">@color/splash_cyan</color>
+    <color name="orange_yellow">@color/goal_muscle_accent</color>
+    <color name="bright_green">@color/pg_success</color>
+    <color name="iphone_light_gray">@color/pg_bg</color>
+    <color name="iphone_dark_gray">@color/pg_track</color>
+    <color name="iphone_text_black">@color/pg_navy</color>
+    <color name="iphone_cell_bg">@color/pg_bg</color>
+    <color name="iphone_border_gray">@color/pg_stroke</color>
+    <color name="iphone_highlight">@color/pg_blue</color>
+    <color name="gradient_start">@color/pg_navy</color>
+    <color name="gradient_end">@color/pg_blue</color>
+    <color name="samosa">@color/pg_navy</color>
+    <color name="popular_offer_start_color">@color/goal_habits_accent</color>
+    <color name="popular_offer_end_color">@color/goal_sleep_accent</color>
+    <color name="buy_button_color">@color/pg_navy</color>
+    <color name="personal_growth_primary">@color/pg_blue</color>
+    <color name="personal_growth_secondary">@color/pg_blue</color>
 </resources>

@@ -31,10 +31,12 @@ AI suggestions are general wellness information, not medical advice.
 
 | Key | Used for |
 | --- | --- |
-| `OPENAI_API_KEY` | AI coach and food photo recognition |
-| `PEXELS_API_KEY` | Background photos |
-| `EDAMAM_APP_ID` and `EDAMAM_APP_KEY` | Food and nutrition search |
+| `OPENAI_API_KEY` | AI coach and food photo recognition (dev) |
+| `EDAMAM_APP_ID` and `EDAMAM_APP_KEY` | Food and nutrition search (dev) |
+| `AI_PROXY_BASE_URL` | Optional backend base URL that owns secrets |
 | `PRIVACY_POLICY_URL` | In-app privacy policy link |
+
+For production releases, set `AI_PROXY_BASE_URL` to your backend and leave client API keys blank.
 
 The app still builds if a key is left blank. That feature shows an unavailable message until the key is set.
 

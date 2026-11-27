@@ -1,5 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Spacing -->
+    <dimen name="pg_space_xs">4dp</dimen>
+    <dimen name="pg_space_sm">8dp</dimen>
+    <dimen name="pg_space_md">12dp</dimen>
+    <dimen name="pg_space_lg">16dp</dimen>
+    <dimen name="pg_space_xl">20dp</dimen>
+    <dimen name="pg_space_xxl">24dp</dimen>
+
+    <!-- Radius -->
+    <dimen name="pg_radius_sm">12dp</dimen>
+    <dimen name="pg_radius_md">16dp</dimen>
+    <dimen name="pg_radius_lg">20dp</dimen>
+    <dimen name="pg_radius_xl">22dp</dimen>
+
+    <!-- Touch / controls -->
+    <dimen name="pg_touch_min">48dp</dimen>
+    <dimen name="pg_icon_button">48dp</dimen>
+    <dimen name="pg_button_height">52dp</dimen>
+    <dimen name="pg_stroke_width">1dp</dimen>
+
+    <!-- Type (sp for scaling) -->
+    <dimen name="pg_text_caption">12sp</dimen>
+    <dimen name="pg_text_body">14sp</dimen>
+    <dimen name="pg_text_subtitle">16sp</dimen>
+    <dimen name="pg_text_title">22sp</dimen>
+    <dimen name="pg_text_display">28sp</dimen>
+
+    <!-- Legacy -->
     <dimen name="dot_size_active">8dp</dimen>
     <dimen name="dot_size_inactive">6dp</dimen>
 </resources>

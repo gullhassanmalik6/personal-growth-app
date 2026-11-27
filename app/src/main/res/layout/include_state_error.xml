@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/stateErrorRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/pg_danger_bg"
+    android:orientation="vertical"
+    android:padding="@dimen/pg_space_lg"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/stateErrorTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/state_error_title"
+        android:textColor="@color/pg_danger"
+        android:textSize="@dimen/pg_text_body"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/stateErrorBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/pg_space_xs"
+        android:text="@string/state_error_body"
+        android:textColor="@color/pg_danger"
+        android:textSize="@dimen/pg_text_caption" />
+
+    <TextView
+        android:id="@+id/stateErrorAction"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/pg_touch_min"
+        android:layout_marginTop="@dimen/pg_space_sm"
+        android:gravity="center_vertical"
+        android:minHeight="@dimen/pg_touch_min"
+        android:paddingTop="@dimen/pg_space_sm"
+        android:paddingBottom="@dimen/pg_space_sm"
+        android:text="@string/state_error_retry"
+        android:textColor="@color/pg_blue"
+        android:textSize="@dimen/pg_text_body"
+        android:textStyle="bold" />
+</LinearLayout>

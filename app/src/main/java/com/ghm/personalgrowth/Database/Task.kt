@@ -1,4 +1,3 @@
-// File: app/src/main/java/com/ghm/personalgrowth/Database/Task.kt
 package com.ghm.personalgrowth.Database
 
 import androidx.room.Entity
@@ -14,8 +13,25 @@ data class Task(
     val endTime: Date?,
     val alertEnabled: Boolean,
     val selectedDate: Date?,
-    val reminderTime: Date?,  // New field for reminder time
-    val reminderDuration: Long, // New field for reminder duration (in minutes)
-    val reminderType: String?, // New field for reminder type (Text or Voice)
-    val isCompleted: Boolean = false
-)
+    val reminderTime: Date?,
+    val reminderDuration: Long,
+    val reminderType: String?,
+    val isCompleted: Boolean = false,
+    val category: String = CATEGORY_PRODUCTIVITY
+) {
+    companion object {
+        const val CATEGORY_PRODUCTIVITY = "productivity"
+        const val CATEGORY_HEALTH = "health"
+        const val CATEGORY_NUTRITION = "nutrition"
+        const val CATEGORY_WELLNESS = "wellness"
+        const val CATEGORY_HABITS = "habits"
+
+        val ALL_CATEGORIES = listOf(
+            CATEGORY_PRODUCTIVITY,
+            CATEGORY_HEALTH,
+            CATEGORY_NUTRITION,
+            CATEGORY_WELLNESS,
+            CATEGORY_HABITS
+        )
+    }
+}

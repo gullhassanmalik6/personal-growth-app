@@ -1,55 +1,64 @@
-// MyApp.kt
 package com.ghm.personalgrowth.Database
 
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.os.Build
-import androidx.room.Room
+import android.util.Log
+import com.ghm.personalgrowth.R
+import com.ghm.personalgrowth.utils.AppDbMigrator
+import com.ghm.personalgrowth.utils.StepCounterHelper
+import com.ghm.personalgrowth.utils.TaskReminders
+import com.ghm.personalgrowth.utils.TimetableReminders
+import com.ghm.personalgrowth.utils.TimetableRoomStore
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 class MyApp : Application() {
-    lateinit var taskDatabase: TaskDatabase
-    lateinit var timetableDatabase: TimeTableDatabase
-    lateinit var waterIntakeDatabase: WaterIntakeDatabase
+    /** Unified Room database (fitness, water, tasks, timetable). */
     lateinit var fitnessDatabase: FitnessDatabase
+    lateinit var stepCounterHelper: StepCounterHelper
+
+    /** Compatibility aliases — all point at the unified DB. */
+    val taskDatabase: FitnessDatabase get() = fitnessDatabase
+    val timetableDatabase: FitnessDatabase get() = fitnessDatabase
+    val waterIntakeDatabase: FitnessDatabase get() = fitnessDatabase
 
     override fun onCreate() {
         super.onCreate()
         createNotificationChannel()
 
-        // Initialize TaskDatabase
-        taskDatabase = Room.databaseBuilder(
-            applicationContext,
-            TaskDatabase::class.java,
-            "task_database"
-        )
-            .addMigrations(TaskDatabase.MIGRATION_1_2)
-            .build()
-
-        // Initialize TimeTableDatabase
-        timetableDatabase = Room.databaseBuilder(
-            applicationContext,
-            TimeTableDatabase::class.java,
-            "timetable_database"
-        )
-            .fallbackToDestructiveMigration()
-            .build()
-
-        // Initialize WaterIntakeDatabase
-        waterIntakeDatabase = WaterIntakeDatabase.getDatabase(applicationContext)
-        
-        // Initialize FitnessDatabase
         fitnessDatabase = FitnessDatabase.getDatabase(applicationContext)
+        stepCounterHelper = StepCounterHelper(applicationContext, fitnessDatabase)
+
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            AppDbMigrator.migrateAll(applicationContext, fitnessDatabase)
+            restoreReminders()
+        }
+    }
+
+    private suspend fun restoreReminders() {
+        try {
+            fitnessDatabase.taskDao().getAllTasks().forEach { task ->
+                TaskReminders.sync(applicationContext, task, previousName = task.name)
+            }
+            val slots = TimetableRoomStore.load(fitnessDatabase.timeTableDao())
+            TimetableReminders.syncAll(applicationContext, slots)
+        } catch (error: Exception) {
+            Log.e("MyApp", "Could not restore reminders", error)
+        }
     }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
-                "timetable_channel",
-                "Timetable Notifications",
-                NotificationManager.IMPORTANCE_DEFAULT
+                TimetableReminders.CHANNEL_ID,
+                getString(R.string.timetable_reminder_channel),
+                NotificationManager.IMPORTANCE_HIGH
             ).apply {
-                description = "Notifications for timetable tasks"
+                description = getString(R.string.timetable_reminder_channel_desc)
             }
             val notificationManager = getSystemService(NotificationManager::class.java)
             notificationManager.createNotificationChannel(channel)

@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9F9F9"
+    android:background="@color/pg_bg"
     android:padding="16dp">
 
     <LinearLayout
@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:text="Daily Tasks"
             android:textSize="24sp"
-            android:textColor="#1A73E8"
+            android:textColor="@color/pg_blue"
             android:fontFamily="sans-serif-medium"
             android:gravity="center"
             android:layout_marginBottom="24dp" />
@@ -45,7 +45,7 @@
                 android:hint="Enter Time"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Monday Task Input -->
@@ -71,7 +71,7 @@
                 android:hint="Monday Task"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Tuesday Task Input -->
@@ -97,7 +97,7 @@
                 android:hint="Tuesday Task"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Wednesday Task Input -->
@@ -123,7 +123,7 @@
                 android:hint="Wednesday Task"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Thursday Task Input -->
@@ -149,7 +149,7 @@
                 android:hint="Thursday Task"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Friday Task Input -->
@@ -175,7 +175,7 @@
                 android:hint="Friday Task"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Saturday Task Input -->
@@ -201,7 +201,7 @@
                 android:hint="Saturday Task"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Sunday Task Input -->
@@ -227,7 +227,7 @@
                 android:hint="Sunday Task"
                 android:background="@null"
                 android:fontFamily="sans-serif"
-                android:textColor="#555555" />
+                android:textColor="@color/pg_text" />
         </LinearLayout>
 
         <!-- Save Button -->
@@ -237,7 +237,7 @@
             android:layout_height="wrap_content"
             android:text="Save"
             android:background="@drawable/gradient_button"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:fontFamily="sans-serif-medium"
             android:padding="12dp"
             android:layout_marginTop="24dp"

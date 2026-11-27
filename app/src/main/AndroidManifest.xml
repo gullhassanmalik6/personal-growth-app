@@ -35,7 +35,7 @@
         <activity
             android:name=".Activities.SplashScreen"
             android:exported="true"
-            android:theme="@style/Theme.PersonalGrowth">
+            android:theme="@style/Theme.PersonalGrowth.Welcome">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -72,14 +72,20 @@
         <receiver
             android:name=".DismissReceiver"
             android:exported="false" />
+        <receiver
+            android:name=".TimetableReminderReceiver"
+            android:exported="false" />
 
         <receiver
-            android:name=".NotificationReceiver"
-            android:exported="false">
+            android:name=".BootReceiver"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
         </receiver>
+
     </application>
 
 </manifest>

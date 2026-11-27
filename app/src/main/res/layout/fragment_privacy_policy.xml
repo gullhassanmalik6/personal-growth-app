@@ -1,36 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/white">
+    android:background="@drawable/bg_onboarding_screen"
+    android:orientation="vertical">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:orientation="horizontal"
+        android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:paddingStart="8dp"
-        android:paddingEnd="16dp"
-        android:background="@color/dark_gray">
+        android:minHeight="@dimen/pg_touch_min"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/pg_space_sm"
+        android:paddingTop="@dimen/pg_space_md"
+        android:paddingEnd="@dimen/pg_space_lg"
+        android:paddingBottom="@dimen/pg_space_md">
 
         <ImageButton
             android:id="@+id/btnBackPrivacy"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
+            android:layout_width="@dimen/pg_icon_button"
+            android:layout_height="@dimen/pg_icon_button"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/privacy_policy"
-            android:src="@android:drawable/ic_menu_revert"
-            android:tint="@color/white" />
+            android:contentDescription="@string/cd_back"
+            android:padding="@dimen/pg_space_md"
+            android:src="@drawable/ic_onboarding_chevron_left"
+            app:tint="@color/pg_navy" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/pg_space_sm"
             android:text="@string/privacy_policy_title"
-            android:textColor="@color/white"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            android:layout_marginStart="8dp" />
+            android:textAppearance="@style/TextAppearance.PersonalGrowth.Title" />
     </LinearLayout>
 
     <WebView

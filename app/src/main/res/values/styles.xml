@@ -1,19 +1,83 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-        <style name="EditTextStyle">
-            <item name="android:background">@drawable/table_cell_border</item>
-            <item name="android:gravity">center</item>
-            <item name="android:padding">8dp</item>
-            <item name="android:hint">Task</item>
-        </style>
+    <style name="TextAppearance.PersonalGrowth.Display" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">@color/pg_navy</item>
+        <item name="android:textSize">@dimen/pg_text_display</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
 
+    <style name="TextAppearance.PersonalGrowth.Title" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">@color/pg_navy</item>
+        <item name="android:textSize">@dimen/pg_text_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
 
+    <style name="TextAppearance.PersonalGrowth.Subtitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textColor">@color/pg_navy</item>
+        <item name="android:textSize">@dimen/pg_text_subtitle</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.PersonalGrowth.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">@color/pg_text</item>
+        <item name="android:textSize">@dimen/pg_text_body</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="TextAppearance.PersonalGrowth.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/pg_muted</item>
+        <item name="android:textSize">@dimen/pg_text_caption</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="Widget.PersonalGrowth" parent="android:Widget" />
+
+    <style name="Widget.PersonalGrowth.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/pg_touch_min</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">@dimen/pg_radius_md</item>
+        <item name="backgroundTint">@color/pg_blue</item>
+        <item name="android:textColor">@color/white</item>
+    </style>
+
+    <style name="Widget.PersonalGrowth.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/pg_touch_min</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">@dimen/pg_radius_md</item>
+        <item name="strokeColor">@color/pg_stroke</item>
+        <item name="android:textColor">@color/pg_navy</item>
+    </style>
+
+    <style name="Widget.PersonalGrowth.Card" parent="Widget.MaterialComponents.CardView">
+        <item name="cardBackgroundColor">@color/pg_surface</item>
+        <item name="cardCornerRadius">@dimen/pg_radius_lg</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/pg_stroke</item>
+        <item name="strokeWidth">@dimen/pg_stroke_width</item>
+    </style>
+
+    <style name="Widget.PersonalGrowth.StateMessage">
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/pg_space_xl</item>
+        <item name="android:textAppearance">@style/TextAppearance.PersonalGrowth.Body</item>
+        <item name="android:background">@drawable/bg_plan_month</item>
+    </style>
+
+    <style name="EditTextStyle">
+        <item name="android:background">@drawable/table_cell_border</item>
+        <item name="android:gravity">center</item>
+        <item name="android:padding">@dimen/pg_space_sm</item>
+        <item name="android:minHeight">@dimen/pg_touch_min</item>
+        <item name="android:hint">Task</item>
+    </style>
 
     <style name="CustomSeekBarStyle">
         <item name="android:progressTint">@color/seekbar_progress_color</item>
         <item name="android:thumbTint">@color/seekbar_progress_color</item>
         <item name="android:trackTint">@color/seekbar_track_color</item>
+        <item name="android:minHeight">@dimen/pg_touch_min</item>
     </style>
-
-
 </resources>

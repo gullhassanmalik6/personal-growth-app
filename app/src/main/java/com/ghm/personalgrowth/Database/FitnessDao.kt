@@ -44,22 +44,15 @@ interface FitnessDao {
     // Sleep Records
     @Insert
     suspend fun insertSleepRecord(record: SleepRecord): Long
+
+    @Query("DELETE FROM sleep_records WHERE dateString = :date")
+    suspend fun deleteSleepByDate(date: String)
     
     @Query("SELECT * FROM sleep_records WHERE dateString = :date")
     suspend fun getSleepByDate(date: String): SleepRecord?
     
     @Query("SELECT * FROM sleep_records WHERE dateString >= :startDate ORDER BY timestamp DESC LIMIT :limit")
     suspend fun getSleepHistory(startDate: String, limit: Int = 30): List<SleepRecord>
-
-    // Mood Records
-    @Insert
-    suspend fun insertMoodRecord(record: MoodRecord): Long
-    
-    @Query("SELECT * FROM mood_records WHERE dateString = :date ORDER BY timestamp DESC")
-    suspend fun getMoodByDate(date: String): List<MoodRecord>
-    
-    @Query("SELECT * FROM mood_records WHERE dateString >= :startDate ORDER BY timestamp DESC LIMIT :limit")
-    suspend fun getMoodHistory(startDate: String, limit: Int = 30): List<MoodRecord>
 
     // Habits
     @Insert

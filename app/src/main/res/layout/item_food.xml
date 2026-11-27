@@ -12,16 +12,17 @@
         android:layout_height="wrap_content"
         android:text="Food"
         android:textSize="18sp"
-        android:fontFamily="@font/georgia_regular"
-        android:textColor="#333333"
+        
+        android:textColor="@color/pg_navy"
         android:paddingBottom="8dp" />
 
     <ImageView
         android:id="@+id/food_image"
         android:layout_width="match_parent"
         android:layout_height="200dp"
-        android:scaleType="centerCrop"
-        android:layout_marginBottom="12dp" />
+        android:contentDescription="@string/cd_food_image"
+        android:layout_marginBottom="12dp"
+        android:scaleType="centerCrop" />
 
     <Spinner
         android:id="@+id/spinner_input_type"
@@ -46,8 +47,8 @@
         android:layout_height="wrap_content"
         android:text="Nutritional Info will appear here"
         android:padding="12dp"
-        android:fontFamily="@font/georgia_regular"
-        android:background="#F2F2F2"
-        android:textColor="#666666"
+        
+        android:background="@color/pg_track"
+        android:textColor="@color/pg_muted"
         android:layout_marginBottom="12dp" />
 </LinearLayout>

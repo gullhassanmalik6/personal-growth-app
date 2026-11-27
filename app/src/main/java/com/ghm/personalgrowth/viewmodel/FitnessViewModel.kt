@@ -67,6 +67,12 @@ class FitnessViewModel(private val database: FitnessDatabase) : ViewModel() {
     // BMI History
     private val _bmiHistory = MutableLiveData<List<BMIRecord>>()
     val bmiHistory: LiveData<List<BMIRecord>> = _bmiHistory
+
+    private val _workouts = MutableLiveData<List<Workout>>()
+    val workouts: LiveData<List<Workout>> = _workouts
+
+    private val _todayLoggedCalories = MutableLiveData<Double>()
+    val todayLoggedCalories: LiveData<Double> = _todayLoggedCalories
     
     init {
         loadUserProfile()
@@ -259,6 +265,73 @@ class FitnessViewModel(private val database: FitnessDatabase) : ViewModel() {
             }
             loadTodaysNutrition()
         }
+    }
+
+    fun loadWorkouts(limit: Int = 60) {
+        viewModelScope.launch {
+            val loaded = withContext(Dispatchers.IO) {
+                database.fitnessDao().getAllWorkouts(limit)
+            }
+            _workouts.value = loaded
+            val calories = withContext(Dispatchers.IO) {
+                database.fitnessDao().getTotalCaloriesForDate(dateFormat.format(Date())) ?: 0.0
+            }
+            _todayLoggedCalories.value = calories
+        }
+    }
+
+    fun addWorkout(
+        workoutType: String,
+        exerciseName: String,
+        duration: Int,
+        sets: Int?,
+        reps: Int?,
+        distance: Double?,
+        caloriesBurned: Int?,
+        notes: String?
+    ) {
+        viewModelScope.launch {
+            val now = Date()
+            withContext(Dispatchers.IO) {
+                database.fitnessDao().insertWorkout(
+                    Workout(
+                        workoutType = workoutType,
+                        exerciseName = exerciseName,
+                        durationMinutes = duration,
+                        sets = sets,
+                        reps = reps,
+                        distanceKm = distance,
+                        caloriesBurned = caloriesBurned,
+                        notes = notes,
+                        date = now,
+                        dateString = dateFormat.format(now)
+                    )
+                )
+            }
+            loadWorkouts()
+        }
+    }
+
+    fun deleteWorkout(workout: Workout) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                database.fitnessDao().deleteWorkout(workout)
+            }
+            loadWorkouts()
+        }
+    }
+
+    fun updateProfileBasics(
+        age: Int,
+        gender: String,
+        heightCm: Int,
+        weightKg: Double,
+        activityLevel: String
+    ) {
+        val totalInches = (heightCm / 2.54).toInt().coerceAtLeast(12)
+        val feet = totalInches / 12
+        val inches = totalInches % 12
+        calculateAndSaveBMI(age, gender, feet, inches, weightKg, activityLevel)
     }
     
     private fun getBMICategory(bmi: Double): String {

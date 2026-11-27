@@ -22,6 +22,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import com.ghm.personalgrowth.Database.MyApp
 import com.ghm.personalgrowth.R
+import com.ghm.personalgrowth.config.ApiConfig
 import com.ghm.personalgrowth.databinding.FragmentFoodImageRecognitionBinding
 import com.ghm.personalgrowth.model.FoodRecognitionResult
 import com.ghm.personalgrowth.utils.FoodImageRecognitionHelper
@@ -87,6 +88,17 @@ class FoodImageRecognitionFragment : Fragment() {
         
         setupMealTypeSpinner()
         setupClickListeners()
+        applyScanAvailability()
+    }
+
+    private fun applyScanAvailability() {
+        val available = ApiConfig.hasOpenAiKey()
+        binding.aiScanUnavailableBanner.visibility = if (available) View.GONE else View.VISIBLE
+        val alpha = if (available) 1f else 0.45f
+        listOf(binding.btnTakePhoto, binding.btnSelectFromGallery, binding.btnAnalyzeFood).forEach {
+            it.isEnabled = available
+            it.alpha = alpha
+        }
     }
     
     private fun setupMealTypeSpinner() {
@@ -98,10 +110,18 @@ class FoodImageRecognitionFragment : Fragment() {
     
     private fun setupClickListeners() {
         binding.btnTakePhoto.setOnClickListener {
+            if (!ApiConfig.hasOpenAiKey()) {
+                Toast.makeText(requireContext(), getString(R.string.food_scan_unavailable), Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
             checkCameraPermissionAndLaunch()
         }
         
         binding.btnSelectFromGallery.setOnClickListener {
+            if (!ApiConfig.hasOpenAiKey()) {
+                Toast.makeText(requireContext(), getString(R.string.food_scan_unavailable), Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
             pickImageLauncher.launch("image/*")
         }
         
@@ -160,7 +180,7 @@ class FoodImageRecognitionFragment : Fragment() {
             val bitmap = BitmapFactory.decodeFile(path)
             currentImageBitmap = bitmap
             binding.ivFoodImage.setImageBitmap(bitmap)
-            binding.btnAnalyzeFood.isEnabled = true
+            binding.btnAnalyzeFood.isEnabled = ApiConfig.hasOpenAiKey()
             hideResults()
         } catch (e: Exception) {
             e.printStackTrace()
@@ -174,7 +194,7 @@ class FoodImageRecognitionFragment : Fragment() {
             val bitmap = BitmapFactory.decodeStream(inputStream)
             currentImageBitmap = bitmap
             binding.ivFoodImage.setImageBitmap(bitmap)
-            binding.btnAnalyzeFood.isEnabled = true
+            binding.btnAnalyzeFood.isEnabled = ApiConfig.hasOpenAiKey()
             hideResults()
         } catch (e: Exception) {
             e.printStackTrace()
@@ -183,6 +203,11 @@ class FoodImageRecognitionFragment : Fragment() {
     }
     
     private fun analyzeFood() {
+        if (!ApiConfig.hasOpenAiKey()) {
+            binding.aiScanUnavailableBanner.visibility = View.VISIBLE
+            Toast.makeText(requireContext(), getString(R.string.food_scan_unavailable), Toast.LENGTH_LONG).show()
+            return
+        }
         val bitmap = currentImageBitmap ?: return
         
         binding.loadingLayout.visibility = View.VISIBLE

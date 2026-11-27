@@ -11,7 +11,7 @@ import kotlinx.coroutines.withContext
 object AICoachHelper {
 
     private const val AI_UNAVAILABLE =
-        "AI features are unavailable right now. Configure OPENAI_API_KEY in local.properties, or try again later."
+        "AI Coach is unavailable in this build. An OpenAI API key has not been configured."
 
     private fun requireApiKey(): String? =
         if (ApiConfig.hasOpenAiKey()) null else AI_UNAVAILABLE

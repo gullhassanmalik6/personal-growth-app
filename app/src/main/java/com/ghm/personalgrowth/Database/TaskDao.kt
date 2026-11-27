@@ -13,7 +13,7 @@ interface TaskDao {
     suspend fun getCompletedTasks(): List<Task>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertTask(task: Task)
+    suspend fun insertTask(task: Task): Long
 
     @Query("SELECT * FROM tasks")
     suspend fun getAllTasks(): List<Task>

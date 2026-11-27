@@ -46,7 +46,24 @@ class WorkoutDialogFragment : DialogFragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupWorkoutTypeSpinner()
+        applyPreset()
         setupClickListeners()
+    }
+
+    private fun applyPreset() {
+        val type = arguments?.getString(ARG_TYPE)
+        if (!type.isNullOrBlank()) {
+            val adapter = binding.spinnerWorkoutType.adapter
+            for (index in 0 until adapter.count) {
+                if (adapter.getItem(index) == type) {
+                    binding.spinnerWorkoutType.setSelection(index)
+                    break
+                }
+            }
+        }
+        arguments?.getString(ARG_NAME)?.let { binding.etExerciseName.setText(it) }
+        val minutes = arguments?.getInt(ARG_MINUTES) ?: 0
+        if (minutes > 0) binding.etDuration.setText(minutes.toString())
     }
 
     private fun setupWorkoutTypeSpinner() {
@@ -163,6 +180,22 @@ class WorkoutDialogFragment : DialogFragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    companion object {
+        private const val ARG_TYPE = "type"
+        private const val ARG_NAME = "name"
+        private const val ARG_MINUTES = "minutes"
+
+        fun create(type: String? = null, name: String? = null, minutes: Int = 0): WorkoutDialogFragment {
+            return WorkoutDialogFragment().apply {
+                arguments = Bundle().apply {
+                    putString(ARG_TYPE, type)
+                    putString(ARG_NAME, name)
+                    putInt(ARG_MINUTES, minutes)
+                }
+            }
+        }
     }
 }
 

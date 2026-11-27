@@ -1,21 +1,21 @@
 package com.ghm.personalgrowth.Adaptors
 
-
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
-import com.ghm.personalgrowth.Fragment.FitnessFragment
-import com.ghm.personalgrowth.Fragment.GoalFragment
-import com.ghm.personalgrowth.Fragment.TodoFragment
+import com.ghm.personalgrowth.Fragment.OnboardingDoneFragment
+import com.ghm.personalgrowth.Fragment.OnboardingGoalsFragment
+import com.ghm.personalgrowth.Fragment.OnboardingInterestsFragment
+import com.ghm.personalgrowth.Fragment.OnboardingProfileFragment
+import com.ghm.personalgrowth.Fragment.OnboardingWelcomeFragment
 
-class ViewPagerAdapter(fragmentActivity: FragmentActivity) : FragmentStateAdapter(fragmentActivity) {
-    private val fragments = listOf(
-        TodoFragment(),
-        GoalFragment(),
-        FitnessFragment()
-    )
+class ViewPagerAdapter(fragment: Fragment) : FragmentStateAdapter(fragment) {
+    override fun getItemCount(): Int = 5
 
-    override fun getItemCount(): Int = fragments.size
-
-    override fun createFragment(position: Int): Fragment = fragments[position]
+    override fun createFragment(position: Int): Fragment = when (position) {
+        0 -> OnboardingWelcomeFragment()
+        1 -> OnboardingGoalsFragment()
+        2 -> OnboardingProfileFragment()
+        3 -> OnboardingInterestsFragment()
+        else -> OnboardingDoneFragment()
+    }
 }

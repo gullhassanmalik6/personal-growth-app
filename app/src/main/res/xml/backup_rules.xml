@@ -1,13 +1,18 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older that API 31
-   See https://developer.android.com/about/versions/12/backup-restore
--->
+<?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <exclude domain="database" path="fitness_database" />
+    <exclude domain="database" path="fitness_database-wal" />
+    <exclude domain="database" path="fitness_database-shm" />
+    <exclude domain="database" path="water_intake_database" />
+    <exclude domain="database" path="water_intake_database-wal" />
+    <exclude domain="database" path="water_intake_database-shm" />
+    <exclude domain="database" path="task_database" />
+    <exclude domain="database" path="task_database-wal" />
+    <exclude domain="database" path="task_database-shm" />
+    <exclude domain="database" path="timetable_database" />
+    <exclude domain="database" path="timetable_database-wal" />
+    <exclude domain="database" path="timetable_database-shm" />
+    <exclude domain="sharedpref" path="wellness_hub.xml" />
+    <exclude domain="sharedpref" path="fitness_module.xml" />
+    <exclude domain="sharedpref" path="onboarding.xml" />
 </full-backup-content>

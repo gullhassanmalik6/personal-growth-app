@@ -39,11 +39,12 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
+        // Prefer AI_PROXY_BASE_URL (your backend) in production so secrets stay off-device.
         buildConfigField("String", "OPENAI_API_KEY", "\"${prop("OPENAI_API_KEY")}\"")
-        buildConfigField("String", "PEXELS_API_KEY", "\"${prop("PEXELS_API_KEY")}\"")
         buildConfigField("String", "EDAMAM_APP_ID", "\"${prop("EDAMAM_APP_ID")}\"")
         buildConfigField("String", "EDAMAM_APP_KEY", "\"${prop("EDAMAM_APP_KEY")}\"")
         buildConfigField("String", "PRIVACY_POLICY_URL", "\"${prop("PRIVACY_POLICY_URL")}\"")
+        buildConfigField("String", "AI_PROXY_BASE_URL", "\"${prop("AI_PROXY_BASE_URL")}\"")
     }
 
     signingConfigs {
@@ -100,8 +101,6 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
-    implementation("com.tbuonomo:dotsindicator:5.1.0")
-
     implementation("androidx.room:room-runtime:2.6.1")
     kapt("androidx.room:room-compiler:2.6.1")
     implementation("androidx.room:room-ktx:2.6.1")
@@ -111,16 +110,12 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.3")
 
     implementation("androidx.viewpager2:viewpager2:1.0.0")
-    implementation("androidx.work:work-runtime-ktx:2.9.1")
 
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     implementation("com.squareup.okhttp3:okhttp:4.9.3")
     implementation("com.squareup.okhttp3:logging-interceptor:4.9.3")
-    implementation("com.github.skydoves:colorpickerview:2.3.0")
 
     implementation("com.github.bumptech.glide:glide:4.15.1")
     kapt("com.github.bumptech.glide:compiler:4.15.1")
-
-    implementation("com.github.PhilJay:MPAndroidChart:v3.1.0")
 }

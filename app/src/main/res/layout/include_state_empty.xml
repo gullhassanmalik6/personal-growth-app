@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/stateEmptyRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="@dimen/pg_space_xl"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/stateEmptyTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/state_empty_title"
+        android:textAppearance="@style/TextAppearance.PersonalGrowth.Subtitle" />
+
+    <TextView
+        android:id="@+id/stateEmptyBody"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/pg_space_sm"
+        android:gravity="center"
+        android:text="@string/state_empty_body"
+        android:textAppearance="@style/TextAppearance.PersonalGrowth.Body" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/stateEmptyAction"
+        android:layout_width="wrap_content"
+        android:layout_height="@dimen/pg_button_height"
+        android:layout_marginTop="@dimen/pg_space_lg"
+        android:background="@drawable/bg_home_view_progress"
+        android:minWidth="160dp"
+        android:minHeight="@dimen/pg_touch_min"
+        android:paddingStart="@dimen/pg_space_xl"
+        android:paddingEnd="@dimen/pg_space_xl"
+        android:stateListAnimator="@null"
+        android:text="@string/state_empty_action"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/pg_text_body"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</LinearLayout>

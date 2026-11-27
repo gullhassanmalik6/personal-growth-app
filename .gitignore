@@ -19,3 +19,6 @@ KEYSTORE_BACKUP.txt
 *.aab
 *.apk
 .kotlin/
+proxy/node_modules/
+proxy/.env
+.cursor/
