@@ -39,6 +39,7 @@ class CreateTask_Fragment : Fragment() {
     private var currentTaskId = -1
     private var loadedTaskName: String? = null
     private var loadedIsCompleted = false
+    private var loadedOnTimetable = false
     private var selectedCategory = Task.CATEGORY_PRODUCTIVITY
 
     override fun onCreateView(
@@ -161,6 +162,7 @@ class CreateTask_Fragment : Fragment() {
             }
             loadedTaskName = task.name
             loadedIsCompleted = task.isCompleted
+            loadedOnTimetable = task.onTimetable
             selectCategoryChip(
                 task.category.takeIf { it in Task.ALL_CATEGORIES } ?: Task.CATEGORY_PRODUCTIVITY
             )
@@ -325,7 +327,8 @@ class CreateTask_Fragment : Fragment() {
             reminderDuration = reminderDuration,
             reminderType = reminderType,
             isCompleted = if (isUpdateMode) loadedIsCompleted else false,
-            category = selectedCategory
+            category = selectedCategory,
+            onTimetable = if (isUpdateMode) loadedOnTimetable else false
         )
 
         val appContext = requireContext().applicationContext

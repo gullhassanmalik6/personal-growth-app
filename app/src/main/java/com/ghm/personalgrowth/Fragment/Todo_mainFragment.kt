@@ -3,6 +3,7 @@ package com.ghm.personalgrowth.Fragment
 import com.ghm.personalgrowth.ui.PgColors
 
 import android.app.DatePickerDialog
+import android.app.TimePickerDialog
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -14,11 +15,13 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.PopupMenu
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.setFragmentResultListener
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -28,8 +31,13 @@ import com.ghm.personalgrowth.Database.Task
 import com.ghm.personalgrowth.R
 import com.ghm.personalgrowth.databinding.FragmentTodoMainBinding
 import com.ghm.personalgrowth.utils.TaskReminders
+import com.ghm.personalgrowth.utils.TaskSchedulingRules
+import com.ghm.personalgrowth.utils.TimetableRoomStore
 import com.ghm.personalgrowth.viewmodel.TaskViewModel
 import com.ghm.personalgrowth.viewmodel.TaskViewModelFactory
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -46,6 +54,7 @@ class Todo_mainFragment : Fragment() {
     private val selectedDay: Calendar = Calendar.getInstance().apply { clearTime() }
     private lateinit var weekStart: Calendar
     private val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
+    private val dayTitleFormat = SimpleDateFormat("EEEE, d MMMM", Locale.getDefault())
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -90,6 +99,7 @@ class Todo_mainFragment : Fragment() {
                 )
             },
             timeLabel = { timeLabel(it) },
+            scheduleLabel = { scheduleLabel(it) },
             onCheck = { task ->
                 val updated = task.copy(isCompleted = !task.isCompleted)
                 TaskReminders.sync(requireContext().applicationContext, updated, task.name)
@@ -191,14 +201,15 @@ class Todo_mainFragment : Fragment() {
     }
 
     private fun renderTasks() {
+        val dayLabel = dayTitleFormat.format(selectedDay.time)
         if (allTasks.isEmpty()) {
-            binding.taskCount.text = getString(R.string.plan_tasks_count, 0, 0)
+            binding.taskCount.text = getString(R.string.plan_tasks_count, dayLabel, 0, 0)
             binding.taskList.visibility = View.GONE
             taskAdapter.submitList(emptyList())
             com.ghm.personalgrowth.utils.UiStateViews.showEmpty(
                 emptyRoot = binding.emptyTasksInclude.root,
                 title = getString(R.string.state_empty_title),
-                body = getString(R.string.plan_empty),
+                body = getString(R.string.plan_empty_for_date, dayLabel),
                 actionLabel = getString(R.string.plan_add_task),
                 onAction = { binding.addTaskButton.performClick() }
             )
@@ -210,6 +221,7 @@ class Todo_mainFragment : Fragment() {
         }
         binding.taskCount.text = getString(
             R.string.plan_tasks_count,
+            dayLabel,
             shown.count { it.isCompleted },
             shown.size
         )
@@ -219,7 +231,7 @@ class Todo_mainFragment : Fragment() {
             com.ghm.personalgrowth.utils.UiStateViews.showEmpty(
                 emptyRoot = binding.emptyTasksInclude.root,
                 title = getString(R.string.state_empty_title),
-                body = getString(R.string.plan_empty),
+                body = getString(R.string.plan_empty_for_date, dayLabel),
                 actionLabel = getString(R.string.plan_add_task),
                 onAction = { binding.addTaskButton.performClick() }
             )
@@ -278,10 +290,34 @@ class Todo_mainFragment : Fragment() {
     private fun showTaskMenu(anchor: View, task: Task) {
         PopupMenu(requireContext(), anchor).apply {
             menuInflater.inflate(R.menu.menu_plan_task, menu)
+            val scheduled = TaskSchedulingRules.isScheduled(task)
+            menu.findItem(R.id.planSchedule).title = getString(
+                if (scheduled) R.string.plan_reschedule_task else R.string.plan_schedule_task
+            )
+            menu.findItem(R.id.planViewSchedule).isVisible = scheduled
+            menu.findItem(R.id.planUnschedule).isVisible = scheduled
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
                     R.id.planEdit -> {
                         openEdit(task)
+                        true
+                    }
+                    R.id.planSchedule -> {
+                        showScheduleDialog(task)
+                        true
+                    }
+                    R.id.planViewSchedule -> {
+                        openScheduleFor(task)
+                        true
+                    }
+                    R.id.planUnschedule -> {
+                        TaskReminders.sync(
+                            requireContext().applicationContext,
+                            task.copy(onTimetable = false),
+                            task.name
+                        )
+                        taskViewModel.unscheduleFromTimetable(task)
+                        Toast.makeText(requireContext(), R.string.plan_unscheduled_toast, Toast.LENGTH_SHORT).show()
                         true
                     }
                     R.id.planDelete -> {
@@ -292,6 +328,184 @@ class Todo_mainFragment : Fragment() {
                 }
             }
         }.show()
+    }
+
+    private fun scheduleLabel(task: Task): String {
+        return if (TaskSchedulingRules.isScheduled(task)) {
+            getString(R.string.plan_scheduled, timeLabel(task).ifBlank { "—" })
+        } else {
+            getString(R.string.plan_unscheduled)
+        }
+    }
+
+    private fun openScheduleFor(task: Task) {
+        task.selectedDate?.let { date ->
+            selectedDay.time = date
+            selectedDay.clearTime()
+            weekStart = startOfWeek(selectedDay)
+            renderWeek()
+            renderTasks()
+        }
+        val host = parentFragment as? PlanModuleHost
+        if (host != null) {
+            host.openSection(PlanHubFragment.SECTION_SCHEDULE)
+        } else {
+            findNavController().navigate(R.id.goal_mainFragment)
+        }
+    }
+
+    private fun showScheduleDialog(task: Task) {
+        val day = (selectedDay.clone() as Calendar).apply { clearTime() }
+        task.selectedDate?.let { day.time = it; day.clearTime() }
+        var startMinute = TaskSchedulingRules.minutesOf(task.startTime) ?: (9 * 60)
+        var endMinute = TaskSchedulingRules.minutesOf(task.endTime) ?: (startMinute + 60)
+        if (endMinute <= startMinute) endMinute = startMinute + 60
+
+        val box = LinearLayout(requireContext()).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(12), dp(20), dp(8))
+        }
+        val dateLabel = TextView(requireContext()).apply {
+            setTextColor(PgColors.navy)
+            textSize = 14f
+            setTypeface(typeface, Typeface.BOLD)
+        }
+        val startLabel = TextView(requireContext()).apply {
+            setTextColor(PgColors.navy)
+            textSize = 14f
+            setPadding(0, dp(12), 0, dp(4))
+        }
+        val endLabel = TextView(requireContext()).apply {
+            setTextColor(PgColors.navy)
+            textSize = 14f
+            setPadding(0, dp(4), 0, dp(8))
+        }
+        val hint = TextView(requireContext()).apply {
+            setTextColor(PgColors.muted)
+            textSize = 12f
+        }
+        fun refresh() {
+            dateLabel.text = dayTitleFormat.format(day.time)
+            startLabel.text = "${getString(R.string.plan_schedule_pick_start)}: ${formatMinute(startMinute)}"
+            endLabel.text = "${getString(R.string.plan_schedule_pick_end)}: ${formatMinute(endMinute)}"
+        }
+        refresh()
+        dateLabel.setOnClickListener {
+            DatePickerDialog(
+                requireContext(),
+                { _, year, month, dayOfMonth ->
+                    day.set(Calendar.YEAR, year)
+                    day.set(Calendar.MONTH, month)
+                    day.set(Calendar.DAY_OF_MONTH, dayOfMonth)
+                    day.clearTime()
+                    refresh()
+                    hint.text = ""
+                },
+                day.get(Calendar.YEAR),
+                day.get(Calendar.MONTH),
+                day.get(Calendar.DAY_OF_MONTH)
+            ).show()
+        }
+        startLabel.setOnClickListener {
+            TimePickerDialog(requireContext(), { _, hour, minute ->
+                startMinute = hour * 60 + minute
+                if (endMinute <= startMinute) endMinute = startMinute + 60
+                refresh()
+                hint.text = ""
+            }, startMinute / 60, startMinute % 60, false).show()
+        }
+        endLabel.setOnClickListener {
+            TimePickerDialog(requireContext(), { _, hour, minute ->
+                endMinute = hour * 60 + minute
+                refresh()
+                hint.text = ""
+            }, endMinute / 60, endMinute % 60, false).show()
+        }
+        box.addView(dateLabel)
+        box.addView(startLabel)
+        box.addView(endLabel)
+        box.addView(hint)
+
+        val dialog = AlertDialog.Builder(requireContext())
+            .setTitle(R.string.plan_schedule_title)
+            .setView(box)
+            .setPositiveButton(R.string.plan_schedule_confirm, null)
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                viewLifecycleOwner.lifecycleScope.launch {
+                    val dayKey = TaskSchedulingRules.dayKey(day)
+                    val busy = withContext(Dispatchers.IO) {
+                        val dao = (requireActivity().application as MyApp).timetableDatabase.timeTableDao()
+                        TimetableRoomStore.ensureMigrated(requireContext(), dao)
+                        val events = TimetableRoomStore.load(dao)
+                            .filter { TimetableWeeksOrDay(it.dayKey, it.repeatsWeekly, dayKey) }
+                            .map { TaskSchedulingRules.Interval(it.start, it.end) }
+                        val scheduled = allTasks.filter { TaskSchedulingRules.isScheduled(it) }
+                        Pair(events, scheduled)
+                    }
+                    if (TaskSchedulingRules.hasConflict(
+                            dayKey = dayKey,
+                            startMinute = startMinute,
+                            endMinute = endMinute,
+                            eventIntervals = busy.first,
+                            scheduledTasks = busy.second,
+                            ignoreTaskId = task.id
+                        )
+                    ) {
+                        val suggestions = TaskSchedulingRules.suggestSlots(
+                            dayKey = dayKey,
+                            durationMinutes = (endMinute - startMinute).coerceAtLeast(30),
+                            dayStartMinute = 8 * 60,
+                            dayEndMinute = 21 * 60,
+                            eventIntervals = busy.first,
+                            scheduledTasks = busy.second,
+                            ignoreTaskId = task.id
+                        )
+                        val tip = if (suggestions.isEmpty()) {
+                            getString(R.string.plan_schedule_conflict)
+                        } else {
+                            getString(R.string.plan_schedule_conflict) + "\n" +
+                                getString(R.string.plan_schedule_suggestions) + " " +
+                                suggestions.joinToString { "${formatMinute(it.startMinute)}–${formatMinute(it.endMinute)}" }
+                        }
+                        hint.text = tip
+                        return@launch
+                    }
+                    val start = TaskSchedulingRules.combine(dayKey, startMinute) ?: return@launch
+                    val end = TaskSchedulingRules.combine(dayKey, endMinute) ?: return@launch
+                    val dayDate = day.time
+                    val updated = task.copy(
+                        selectedDate = dayDate,
+                        startTime = start,
+                        endTime = end,
+                        onTimetable = true,
+                        reminderTime = if (task.alertEnabled) start else task.reminderTime
+                    )
+                    TaskReminders.sync(requireContext().applicationContext, updated, task.name)
+                    taskViewModel.scheduleOnTimetable(task, dayDate, start, end)
+                    Toast.makeText(requireContext(), R.string.plan_schedule_saved, Toast.LENGTH_SHORT).show()
+                    dialog.dismiss()
+                }
+            }
+        }
+        dialog.show()
+    }
+
+    /** Matches Timetable weekly occurrence for conflict checks. */
+    private fun TimetableWeeksOrDay(anchorDayKey: String, repeatsWeekly: Boolean, dateKey: String): Boolean {
+        return com.ghm.personalgrowth.utils.TimetableWeeks.occursOn(repeatsWeekly, anchorDayKey, dateKey)
+    }
+
+    private fun formatMinute(minute: Int): String {
+        val hour = ((minute / 60) % 24 + 24) % 24
+        val min = ((minute % 60) + 60) % 60
+        val cal = Calendar.getInstance().apply {
+            set(Calendar.HOUR_OF_DAY, hour)
+            set(Calendar.MINUTE, min)
+        }
+        return timeFormat.format(cal.time)
     }
 
     private fun confirmDelete(task: Task) {

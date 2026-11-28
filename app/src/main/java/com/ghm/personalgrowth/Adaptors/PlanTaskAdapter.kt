@@ -15,6 +15,7 @@ class PlanTaskAdapter(
     private val categoryLabel: (Task) -> String,
     private val categoryStyle: (Task) -> Style,
     private val timeLabel: (Task) -> String,
+    private val scheduleLabel: (Task) -> String,
     private val onCheck: (Task) -> Unit,
     private val onOpen: (Task) -> Unit,
     private val onMore: (View, Task) -> Unit
@@ -44,6 +45,9 @@ class PlanTaskAdapter(
             val style = categoryStyle(task)
             binding.taskTitle.text = task.name
             binding.taskTime.text = timeLabel(task)
+            val schedule = scheduleLabel(task)
+            binding.taskScheduleStatus.text = schedule
+            binding.taskScheduleStatus.visibility = if (schedule.isBlank()) View.GONE else View.VISIBLE
             binding.taskIcon.setImageResource(style.icon)
             binding.taskIcon.background = rounded(style.iconBg)
             binding.taskCategory.text = categoryLabel(task)

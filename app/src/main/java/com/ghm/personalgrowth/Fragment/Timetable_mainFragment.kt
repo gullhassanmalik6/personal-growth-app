@@ -19,11 +19,15 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
+import androidx.navigation.Navigation
 import androidx.navigation.fragment.findNavController
 import com.ghm.personalgrowth.Database.MyApp
+import com.ghm.personalgrowth.Database.Task
 import com.ghm.personalgrowth.R
 import com.ghm.personalgrowth.databinding.FragmentTimetableMainBinding
 import com.ghm.personalgrowth.ui.PgColors
+import com.ghm.personalgrowth.utils.TaskReminders
+import com.ghm.personalgrowth.utils.TaskSchedulingRules
 import com.ghm.personalgrowth.utils.TimetableReminders
 import com.ghm.personalgrowth.utils.TimetableRoomStore
 import com.ghm.personalgrowth.utils.TimetableWeeks
@@ -43,6 +47,7 @@ class Timetable_mainFragment : Fragment() {
     private var mode = MODE_WEEK
     private var filter = "all"
     private var cachedEvents: List<Slot> = emptyList()
+    private var cachedTasks: List<Task> = emptyList()
     /** Extra overnight rows after midnight: 0 = hide, 5 = show through 4 AM. */
     private var extraLateHours = 0
     private val dayKeyFormat = SimpleDateFormat("yyyy-MM-dd", Locale.US)
@@ -81,12 +86,19 @@ class Timetable_mainFragment : Fragment() {
         reloadEvents()
     }
 
+    override fun onResume() {
+        super.onResume()
+        if (_binding != null) reloadEvents()
+    }
+
     private fun reloadEvents() {
-        val dao = (requireActivity().application as MyApp).timetableDatabase.timeTableDao()
+        val app = requireActivity().application as MyApp
+        val dao = app.timetableDatabase.timeTableDao()
         viewLifecycleOwner.lifecycleScope.launch {
             withContext(Dispatchers.IO) {
                 TimetableRoomStore.ensureMigrated(requireContext(), dao)
                 cachedEvents = TimetableRoomStore.load(dao).map { it.toUiSlot() }
+                cachedTasks = app.taskDatabase.taskDao().getAllTasks()
             }
             if (_binding != null) {
                 expandForEvents(eventsFor(dayKey(selected)))
@@ -338,12 +350,17 @@ class Timetable_mainFragment : Fragment() {
             })
             val time = "${hourLabel(event.start)} – ${hourLabel(event.end)}"
             val weekly = if (event.repeatsWeekly) " · ${getString(R.string.timetable_weekly)}" else ""
+            val taskTag = if (event.linkedTaskId > 0) " · ${getString(R.string.plan_task_on_schedule)}" else ""
             val remind = if (event.notificationsEnabled) {
                 " · ${getString(R.string.timetable_reminder_on)}"
             } else {
                 ""
             }
-            val detail = if (event.note.isBlank()) "$time$weekly$remind" else "$time$weekly$remind\n${event.note}"
+            val detail = if (event.note.isBlank()) {
+                "$time$weekly$taskTag$remind"
+            } else {
+                "$time$weekly$taskTag$remind\n${event.note}"
+            }
             copy.addView(TextView(requireContext()).apply {
                 text = detail
                 setTextColor(PgColors.text)
@@ -359,7 +376,9 @@ class Timetable_mainFragment : Fragment() {
             }
             card.addView(copy)
             card.addView(mark)
-            card.setOnClickListener { showEventEditor(event) }
+            card.setOnClickListener {
+                if (event.linkedTaskId > 0) openLinkedTask(event.linkedTaskId) else showEventEditor(event)
+            }
             card.setOnLongClickListener {
                 showEventActions(mark, event)
                 true
@@ -513,12 +532,18 @@ class Timetable_mainFragment : Fragment() {
 
     private fun showEventActions(anchor: View, event: Slot) {
         PopupMenu(requireContext(), anchor).apply {
-            menu.add(0, 1, 0, R.string.plan_edit)
-            menu.add(0, 2, 1, if (event.done) R.string.timetable_mark_undone else R.string.timetable_mark_done)
-            menu.add(0, 3, 2, R.string.plan_delete)
+            if (event.linkedTaskId > 0) {
+                menu.add(0, 1, 0, R.string.plan_edit)
+                menu.add(0, 2, 1, if (event.done) R.string.timetable_mark_undone else R.string.timetable_mark_done)
+                menu.add(0, 3, 2, R.string.plan_unschedule)
+            } else {
+                menu.add(0, 1, 0, R.string.plan_edit)
+                menu.add(0, 2, 1, if (event.done) R.string.timetable_mark_undone else R.string.timetable_mark_done)
+                menu.add(0, 3, 2, R.string.plan_delete)
+            }
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
-                    1 -> showEventEditor(event)
+                    1 -> if (event.linkedTaskId > 0) openLinkedTask(event.linkedTaskId) else showEventEditor(event)
                     2 -> toggle(event)
                     3 -> confirmDelete(event)
                 }
@@ -526,6 +551,11 @@ class Timetable_mainFragment : Fragment() {
             }
             show()
         }
+    }
+
+    private fun openLinkedTask(taskId: Int) {
+        val nav = Navigation.findNavController(requireActivity(), R.id.nav_host_fragment)
+        nav.navigate(R.id.createTask_Fragment, Bundle().apply { putInt("task_id", taskId) })
     }
 
     private fun showEventEditor(existing: Slot?) {
@@ -724,6 +754,19 @@ class Timetable_mainFragment : Fragment() {
     }
 
     private fun toggle(event: Slot) {
+        if (event.linkedTaskId > 0) {
+            val task = cachedTasks.firstOrNull { it.id == event.linkedTaskId } ?: return
+            val updated = task.copy(isCompleted = !task.isCompleted)
+            viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                (requireActivity().application as MyApp).taskDatabase.taskDao().updateTask(updated)
+                TaskReminders.sync(requireContext().applicationContext, updated, task.name)
+                withContext(Dispatchers.Main) {
+                    cachedTasks = cachedTasks.map { if (it.id == updated.id) updated else it }
+                    render()
+                }
+            }
+            return
+        }
         val viewed = dayKey(selected)
         val stored = loadStored().toMutableList()
         val index = stored.indexOfFirst { it.matches(event) }
@@ -739,6 +782,27 @@ class Timetable_mainFragment : Fragment() {
     }
 
     private fun confirmDelete(event: Slot) {
+        if (event.linkedTaskId > 0) {
+            AlertDialog.Builder(requireContext())
+                .setTitle(R.string.plan_unschedule)
+                .setMessage(R.string.plan_unschedule)
+                .setPositiveButton(R.string.plan_unschedule) { _, _ ->
+                    val task = cachedTasks.firstOrNull { it.id == event.linkedTaskId } ?: return@setPositiveButton
+                    val updated = task.copy(onTimetable = false)
+                    viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                        (requireActivity().application as MyApp).taskDatabase.taskDao().updateTask(updated)
+                        TaskReminders.sync(requireContext().applicationContext, updated, task.name)
+                        withContext(Dispatchers.Main) {
+                            cachedTasks = cachedTasks.map { if (it.id == updated.id) updated else it }
+                            render()
+                            Toast.makeText(requireContext(), R.string.plan_unscheduled_toast, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+            return
+        }
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.timetable_delete_title)
             .setMessage(
@@ -765,7 +829,7 @@ class Timetable_mainFragment : Fragment() {
         val today = dayKey(Calendar.getInstance().apply { clearTime(this) })
         val now = Calendar.getInstance()
         val minute = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
-        return loadStored().mapNotNull { slot ->
+        val fromEvents = loadStored().mapNotNull { slot ->
             val next = TimetableWeeks.nextOccurrenceKey(
                 repeatsWeekly = slot.repeatsWeekly,
                 anchorDayKey = slot.dayKey,
@@ -774,28 +838,72 @@ class Timetable_mainFragment : Fragment() {
                 nowMinute = minute
             ) ?: return@mapNotNull null
             next to Upcoming(slot.title, "${shortDay(next)}, ${hourLabel(slot.start)}")
-        }.sortedWith(compareBy({ it.first }, { it.second.title })).map { it.second }
+        }
+        val fromTasks = cachedTasks.mapNotNull { task ->
+            if (!TaskSchedulingRules.isScheduled(task) || task.isCompleted) return@mapNotNull null
+            val day = TaskSchedulingRules.dayKey(task.selectedDate!!)
+            val start = TaskSchedulingRules.minutesOf(task.startTime) ?: return@mapNotNull null
+            val laterToday = day == today && start >= minute
+            if (day > today || laterToday) {
+                day to Upcoming(task.name, "${shortDay(day)}, ${hourLabel(start)}")
+            } else {
+                null
+            }
+        }
+        return (fromEvents + fromTasks)
+            .sortedWith(compareBy({ it.first }, { it.second.title }))
+            .map { it.second }
     }
 
     private fun eventsFor(key: String): List<Slot> {
-        return loadStored().filter { slot ->
+        val routine = loadStored().filter { slot ->
             TimetableWeeks.occursOn(slot.repeatsWeekly, slot.dayKey, key)
         }.map { slot ->
             if (slot.repeatsWeekly) slot.copy(done = slot.doneOn == key) else slot
         }
+        val linked = cachedTasks.mapNotNull { task ->
+            if (!TaskSchedulingRules.isScheduled(task)) return@mapNotNull null
+            if (TaskSchedulingRules.dayKey(task.selectedDate!!) != key) return@mapNotNull null
+            val start = TaskSchedulingRules.minutesOf(task.startTime) ?: return@mapNotNull null
+            val end = TaskSchedulingRules.minutesOf(task.endTime) ?: return@mapNotNull null
+            Slot(
+                id = 0L,
+                title = task.name,
+                start = start,
+                end = end,
+                category = mapTaskCategory(task.category),
+                note = task.description,
+                done = task.isCompleted,
+                dayKey = key,
+                colorIndex = 5,
+                linkedTaskId = task.id
+            )
+        }
+        return (routine + linked).sortedBy { it.start }
     }
 
-    private fun loadStored(): List<Slot> = cachedEvents
+    private fun mapTaskCategory(category: String): String {
+        return when (category.lowercase(Locale.getDefault())) {
+            Task.CATEGORY_HEALTH -> "fitness"
+            Task.CATEGORY_NUTRITION -> "nutrition"
+            Task.CATEGORY_WELLNESS -> "wellness"
+            Task.CATEGORY_HABITS -> "personal"
+            else -> "study"
+        }
+    }
+
+    private fun loadStored(): List<Slot> = cachedEvents.filter { it.linkedTaskId == 0 }
 
     private fun save(events: List<Slot>) {
+        val routineOnly = events.filter { it.linkedTaskId == 0 }
         val previousIds = cachedEvents.map { it.id }.filter { it > 0L }
-        cachedEvents = events
+        cachedEvents = routineOnly
         val appContext = requireContext().applicationContext
         val dao = (requireActivity().application as MyApp).timetableDatabase.timeTableDao()
         viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
             TimetableRoomStore.save(
                 dao,
-                events.map { it.toStoreSlot() }
+                routineOnly.map { it.toStoreSlot() }
             )
             val reloaded = TimetableRoomStore.load(dao)
             TimetableReminders.resync(appContext, previousIds, reloaded)
@@ -974,9 +1082,13 @@ class Timetable_mainFragment : Fragment() {
         val colorIndex: Int,
         val repeatsWeekly: Boolean = false,
         val doneOn: String = "",
-        val notificationsEnabled: Boolean = false
+        val notificationsEnabled: Boolean = false,
+        val linkedTaskId: Int = 0
     ) {
         fun matches(other: Slot): Boolean {
+            if (linkedTaskId > 0 || other.linkedTaskId > 0) {
+                return linkedTaskId != 0 && linkedTaskId == other.linkedTaskId
+            }
             return if (id != 0L && other.id != 0L) id == other.id
             else title == other.title && start == other.start && dayKey == other.dayKey && category == other.category
         }

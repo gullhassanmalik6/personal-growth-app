@@ -4,6 +4,15 @@
         android:id="@+id/planEdit"
         android:title="@string/plan_edit" />
     <item
+        android:id="@+id/planSchedule"
+        android:title="@string/plan_schedule_task" />
+    <item
+        android:id="@+id/planViewSchedule"
+        android:title="@string/plan_view_in_schedule" />
+    <item
+        android:id="@+id/planUnschedule"
+        android:title="@string/plan_unschedule" />
+    <item
         android:id="@+id/planDelete"
         android:title="@string/plan_delete" />
 </menu>

@@ -61,6 +61,14 @@
                 android:textColor="@color/onboarding_muted"
                 android:textSize="12sp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/taskScheduleStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/pg_blue"
+            android:textSize="11sp" />
     </LinearLayout>
 
     <TextView

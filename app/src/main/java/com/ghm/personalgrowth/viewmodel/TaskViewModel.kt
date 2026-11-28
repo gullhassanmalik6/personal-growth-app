@@ -9,6 +9,7 @@ import com.ghm.personalgrowth.Database.Task
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Date
 
 class TaskViewModel(private val database: FitnessDatabase) : ViewModel() {
 
@@ -112,6 +113,22 @@ class TaskViewModel(private val database: FitnessDatabase) : ViewModel() {
 
     fun toggleTaskCompletion(task: Task) {
         updateTask(task.copy(isCompleted = !task.isCompleted))
+    }
+
+    fun scheduleOnTimetable(task: Task, day: Date, start: Date, end: Date) {
+        updateTask(
+            task.copy(
+                selectedDate = day,
+                startTime = start,
+                endTime = end,
+                onTimetable = true,
+                reminderTime = if (task.alertEnabled) start else task.reminderTime
+            )
+        )
+    }
+
+    fun unscheduleFromTimetable(task: Task) {
+        updateTask(task.copy(onTimetable = false))
     }
 
     private fun updateTaskStats(allTasks: List<Task>) {

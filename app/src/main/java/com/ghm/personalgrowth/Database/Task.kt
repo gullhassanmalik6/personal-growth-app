@@ -17,7 +17,9 @@ data class Task(
     val reminderDuration: Long,
     val reminderType: String?,
     val isCompleted: Boolean = false,
-    val category: String = CATEGORY_PRODUCTIVITY
+    val category: String = CATEGORY_PRODUCTIVITY,
+    /** When true, this task also appears on the Timetable for [selectedDate]/[startTime]–[endTime]. */
+    val onTimetable: Boolean = false
 ) {
     companion object {
         const val CATEGORY_PRODUCTIVITY = "productivity"
