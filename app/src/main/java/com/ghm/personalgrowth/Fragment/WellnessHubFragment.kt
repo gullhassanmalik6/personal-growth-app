@@ -42,6 +42,7 @@ class WellnessHubFragment : Fragment(), WellnessModuleHost {
         })
         binding.tabSleep.setOnClickListener { openSection(SECTION_SLEEP) }
         binding.tabHabits.setOnClickListener { openSection(SECTION_HABITS) }
+        binding.tabChallenges.setOnClickListener { openSection(SECTION_CHALLENGES) }
         val section = arguments?.getInt(ARG_SECTION)
             ?: arguments?.getInt("focus", SECTION_SLEEP)
             ?: SECTION_SLEEP
@@ -49,7 +50,7 @@ class WellnessHubFragment : Fragment(), WellnessModuleHost {
     }
 
     override fun openSection(index: Int) {
-        val safe = index.coerceIn(SECTION_SLEEP, SECTION_HABITS)
+        val safe = index.coerceIn(SECTION_SLEEP, SECTION_CHALLENGES)
         if (binding.pager.currentItem != safe) {
             binding.pager.setCurrentItem(safe, false)
         }
@@ -59,6 +60,7 @@ class WellnessHubFragment : Fragment(), WellnessModuleHost {
     private fun styleTabs(selected: Int) {
         styleTab(binding.tabSleep, selected == SECTION_SLEEP)
         styleTab(binding.tabHabits, selected == SECTION_HABITS)
+        styleTab(binding.tabChallenges, selected == SECTION_CHALLENGES)
     }
 
     private fun styleTab(tab: TextView, on: Boolean) {
@@ -75,6 +77,7 @@ class WellnessHubFragment : Fragment(), WellnessModuleHost {
         const val ARG_SECTION = "section"
         const val SECTION_SLEEP = 0
         const val SECTION_HABITS = 1
+        const val SECTION_CHALLENGES = 2
 
         internal const val PREFS = "wellness_hub"
         internal const val KEY_SLEEP = "sleep_minutes"

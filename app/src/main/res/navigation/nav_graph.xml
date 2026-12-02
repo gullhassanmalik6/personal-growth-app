@@ -75,6 +75,21 @@
         android:name="com.ghm.personalgrowth.Fragment.AICoachFragment"
         android:label="AI Coach"
         tools:layout="@layout/fragment_ai_coach" />
+    <fragment
+        android:id="@+id/aiAgentFragment"
+        android:name="com.ghm.personalgrowth.Fragment.AiAgentFragment"
+        android:label="@string/agent_title"
+        tools:layout="@layout/fragment_ai_agent">
+        <argument
+            android:name="prefill"
+            app:argType="string"
+            android:defaultValue="" />
+    </fragment>
+    <fragment
+        android:id="@+id/agentAccessFragment"
+        android:name="com.ghm.personalgrowth.Fragment.AgentAccessFragment"
+        android:label="@string/agent_access_title"
+        tools:layout="@layout/fragment_agent_access" />
 
     <fragment
         android:id="@+id/createTask_Fragment"
@@ -131,6 +146,29 @@
         android:name="com.ghm.personalgrowth.Fragment.SleepDashboardFragment"
         android:label="@string/sleep_title"
         tools:layout="@layout/fragment_sleep_dashboard" />
+    <fragment
+        android:id="@+id/challengeLibraryFragment"
+        android:name="com.ghm.personalgrowth.Fragment.ChallengeLibraryFragment"
+        android:label="@string/challenge_library_title"
+        tools:layout="@layout/fragment_challenge_library" />
+    <fragment
+        android:id="@+id/challengeDetailFragment"
+        android:name="com.ghm.personalgrowth.Fragment.ChallengeDetailFragment"
+        android:label="@string/challenge_detail_title"
+        tools:layout="@layout/fragment_challenge_detail">
+        <argument
+            android:name="templateId"
+            app:argType="string" />
+    </fragment>
+    <fragment
+        android:id="@+id/activeChallengeFragment"
+        android:name="com.ghm.personalgrowth.Fragment.ActiveChallengeFragment"
+        android:label="@string/challenge_active_title"
+        tools:layout="@layout/fragment_active_challenge">
+        <argument
+            android:name="userChallengeId"
+            app:argType="long" />
+    </fragment>
     <fragment
         android:id="@+id/profileHubFragment"
         android:name="com.ghm.personalgrowth.Fragment.ProfileHubFragment"

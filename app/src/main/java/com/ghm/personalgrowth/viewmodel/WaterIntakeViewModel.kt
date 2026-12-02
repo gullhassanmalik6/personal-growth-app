@@ -1,5 +1,6 @@
 package com.ghm.personalgrowth.viewmodel
 
+import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
@@ -8,7 +9,10 @@ import com.ghm.personalgrowth.Database.FitnessDatabase
 import com.ghm.personalgrowth.Database.WaterIntake
 import com.ghm.personalgrowth.Database.WaterIntakeDao
 import com.ghm.personalgrowth.Database.WaterIntakeSettings
+import com.ghm.personalgrowth.challenges.ChallengeProgressRules
+import com.ghm.personalgrowth.challenges.ChallengeRepository
 import com.ghm.personalgrowth.utils.WaterReminderRules
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -55,8 +59,22 @@ class WaterIntakeViewModel(private val database: FitnessDatabase) : ViewModel() 
             )
             withContext(Dispatchers.IO) {
                 database.waterIntakeDao().insertWaterIntake(waterIntake)
+                syncChallengeWater(dateString)
             }
             loadTodayData()
+        }
+    }
+
+    /** Keeps hydration challenges in step with today's water total (never blocks water logging). */
+    private suspend fun syncChallengeWater(waterDateString: String) {
+        try {
+            val total = database.waterIntakeDao().getTotalWaterByDate(waterDateString) ?: 0.0
+            ChallengeRepository.from(database)
+                .syncWaterProgress(ChallengeProgressRules.todayString(), total)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w("WaterIntakeViewModel", "Challenge water sync failed", e)
         }
     }
 
@@ -115,6 +133,7 @@ class WaterIntakeViewModel(private val database: FitnessDatabase) : ViewModel() 
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 database.waterIntakeDao().deleteWaterIntake(id)
+                syncChallengeWater(dateFormat.format(Date()))
             }
             loadTodayData()
         }
@@ -124,6 +143,7 @@ class WaterIntakeViewModel(private val database: FitnessDatabase) : ViewModel() 
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 database.waterIntakeDao().deleteWaterIntakeByDate(date)
+                syncChallengeWater(dateFormat.format(Date()))
             }
             loadTodayData()
             loadHistory()

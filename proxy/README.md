@@ -27,6 +27,16 @@ Use `10.0.2.2` for the Android emulator (maps to host localhost). On a physical 
 
 Leave `OPENAI_API_KEY` / Edamam keys blank in the app when using the proxy.
 
+## Agent endpoints
+
+| Method | Path | Purpose |
+|--------|------|---------|
+| `POST` | `/v1/agent/turn` | Multilingual agent turn with tool calling (tools run on device) |
+| `POST` | `/v1/audio/transcriptions` | Optional Whisper STT |
+| `POST` | `/v1/audio/speech` | Optional TTS audio |
+
+Chat model defaults to `gpt-4o-mini` via `OPENAI_CHAT_MODEL`.
+
 ## Deploy
 
 Any Node 18+ host works (Railway, Render, Fly.io, Cloud Run). Set the same env vars and put the public HTTPS URL in `AI_PROXY_BASE_URL`.

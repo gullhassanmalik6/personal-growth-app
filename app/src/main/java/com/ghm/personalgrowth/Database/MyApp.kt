@@ -34,6 +34,9 @@ class MyApp : Application() {
 
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             AppDbMigrator.migrateAll(applicationContext, fitnessDatabase)
+            runCatching {
+                com.ghm.personalgrowth.challenges.ChallengeCatalog.seed(fitnessDatabase.challengeDao())
+            }
             restoreReminders()
         }
     }

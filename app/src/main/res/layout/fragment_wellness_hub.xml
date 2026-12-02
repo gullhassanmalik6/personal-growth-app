@@ -64,6 +64,17 @@
             android:textColor="@color/pg_navy"
             android:textSize="14sp"
             android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tabChallenges"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/wellness_challenges_tab"
+            android:textColor="@color/pg_navy"
+            android:textSize="14sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <androidx.viewpager2.widget.ViewPager2

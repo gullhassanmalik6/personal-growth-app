@@ -92,12 +92,14 @@ class MainhomeFragment : Fragment() {
         showProgress(0)
         renderWater()
         taskViewModel.loadAllTasks()
+        loadActiveChallenges()
     }
 
     override fun onResume() {
         super.onResume()
         refreshReminderBadge()
         renderStepsLabel()
+        if (_binding != null) loadActiveChallenges()
     }
 
     private fun bindHeader() {
@@ -139,10 +141,69 @@ class MainhomeFragment : Fragment() {
         binding.waterRow.setOnClickListener {
             openFitness(FitnessDashboardFragment.SECTION_WATER)
         }
+        binding.agentTalkButton.setOnClickListener { openAgent() }
+        binding.agentTypeCommand.setOnClickListener { openAgent() }
+        binding.agentPlanWeek.setOnClickListener {
+            openAgent(getString(R.string.agent_plan_week))
+        }
+        binding.agentAddTask.setOnClickListener {
+            openAgent(getString(R.string.agent_add_task))
+        }
+        binding.agentManageHabits.setOnClickListener {
+            openWellness(WellnessHubFragment.SECTION_HABITS)
+        }
         binding.coachRow.setOnClickListener {
             findNavController().navigate(R.id.aiCoachFragment)
         }
+        binding.homeChallengesSeeAll.setOnClickListener {
+            openWellness(WellnessHubFragment.SECTION_CHALLENGES)
+        }
     }
+
+    private fun openAgent(prefill: String? = null) {
+        val args = Bundle().apply {
+            if (!prefill.isNullOrBlank()) putString(AiAgentFragment.ARG_PREFILL, prefill)
+        }
+        findNavController().navigate(R.id.aiAgentFragment, args)
+    }
+
+    private fun loadActiveChallenges() {
+        val app = requireActivity().application as MyApp
+        viewLifecycleOwner.lifecycleScope.launch {
+            val summaries = withContext(Dispatchers.IO) {
+                com.ghm.personalgrowth.challenges.ChallengeRepository(
+                    app.fitnessDatabase.challengeDao(),
+                    app.fitnessDatabase.fitnessDao(),
+                    app.fitnessDatabase.waterIntakeDao()
+                ).getActiveChallenges()
+            }
+            if (_binding == null) return@launch
+            binding.homeChallengesList.removeAllViews()
+            if (summaries.isEmpty()) {
+                binding.homeChallengesEmpty.visibility = View.VISIBLE
+                return@launch
+            }
+            binding.homeChallengesEmpty.visibility = View.GONE
+            summaries.take(3).forEach { summary ->
+                val row = TextView(requireContext()).apply {
+                    text = "${summary.challenge.title} · Day ${summary.currentDay}/${summary.challenge.durationDays} · ${summary.progressPercent}%"
+                    setTextColor(com.ghm.personalgrowth.ui.PgColors.navy)
+                    textSize = 13f
+                    setPadding(0, dp(6), 0, dp(6))
+                    setOnClickListener {
+                        findNavController().navigate(
+                            R.id.activeChallengeFragment,
+                            Bundle().apply { putLong("userChallengeId", summary.challenge.id) }
+                        )
+                    }
+                }
+                binding.homeChallengesList.addView(row)
+            }
+        }
+    }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
 
     private fun bindFocus(tasks: List<Task> = emptyList()) {
         val prefs = requireContext().getSharedPreferences(HomeFragment.PREFS, Context.MODE_PRIVATE)

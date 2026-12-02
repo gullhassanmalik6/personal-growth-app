@@ -1,6 +1,7 @@
 package com.ghm.personalgrowth.viewmodel
 
 import android.app.Application
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -8,7 +9,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.ghm.personalgrowth.Database.FitnessDatabase
+import com.ghm.personalgrowth.challenges.ChallengeProgressRules
+import com.ghm.personalgrowth.challenges.ChallengeRepository
 import com.ghm.personalgrowth.utils.WellnessRoomStore
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -57,12 +61,26 @@ class WellnessViewModel(
         }
     }
 
+    /** Mirrors today's habit completion into linked challenges (never blocks saving habits). */
+    private suspend fun syncChallengeHabits(saved: List<WellnessRoomStore.HabitLine>) {
+        try {
+            val repository = ChallengeRepository.from(database)
+            val today = ChallengeProgressRules.todayString()
+            saved.forEach { repository.syncHabitProgress(it.id, today, it.done) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.w("WellnessViewModel", "Challenge habit sync failed", e)
+        }
+    }
+
     fun saveHabits(lines: List<WellnessRoomStore.HabitLine>) {
         viewModelScope.launch {
             withContext(Dispatchers.IO) {
                 val dao = database.fitnessDao()
                 WellnessRoomStore.ensureMigrated(getApplication(), dao)
-                WellnessRoomStore.saveHabitLines(dao, lines)
+                val saved = WellnessRoomStore.saveHabitLines(dao, lines)
+                syncChallengeHabits(saved)
             }
             _habits.value = lines
         }

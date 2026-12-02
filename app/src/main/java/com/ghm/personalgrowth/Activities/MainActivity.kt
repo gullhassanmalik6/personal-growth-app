@@ -210,7 +210,10 @@ class MainActivity : AppCompatActivity() {
             R.id.fitnessDashboardFragment -> R.id.navFitness
             R.id.wellnessHubFragment,
             R.id.sleepDashboardFragment,
-            R.id.habitsDashboardFragment -> R.id.navWellness
+            R.id.habitsDashboardFragment,
+            R.id.challengeLibraryFragment,
+            R.id.challengeDetailFragment,
+            R.id.activeChallengeFragment -> R.id.navWellness
             else -> null
         }
     }

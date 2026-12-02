@@ -25,9 +25,12 @@ import com.ghm.personalgrowth.BuildConfig
         WaterIntake::class,
         WaterIntakeSettings::class,
         Task::class,
-        TimeTable::class
+        TimeTable::class,
+        ChallengeTemplate::class,
+        UserChallenge::class,
+        ChallengeCheckIn::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -37,6 +40,7 @@ abstract class FitnessDatabase : RoomDatabase() {
     abstract fun waterIntakeSettingsDao(): WaterIntakeSettingsDao
     abstract fun taskDao(): TaskDao
     abstract fun timeTableDao(): TimeTableDao
+    abstract fun challengeDao(): ChallengeDao
 
     companion object {
         @Volatile
@@ -137,13 +141,74 @@ abstract class FitnessDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS challenge_templates (
+                        id TEXT NOT NULL,
+                        title TEXT NOT NULL,
+                        description TEXT NOT NULL,
+                        category TEXT NOT NULL,
+                        durationDays INTEGER NOT NULL,
+                        difficulty TEXT NOT NULL,
+                        instructions TEXT NOT NULL,
+                        safetyNotes TEXT NOT NULL,
+                        defaultTargetValue REAL,
+                        targetUnit TEXT,
+                        checkInPrompt TEXT NOT NULL,
+                        integrationKey TEXT NOT NULL,
+                        benefits TEXT NOT NULL,
+                        PRIMARY KEY(id)
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS user_challenges (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        templateId TEXT NOT NULL,
+                        title TEXT NOT NULL,
+                        category TEXT NOT NULL,
+                        status TEXT NOT NULL,
+                        startDate TEXT NOT NULL,
+                        endDate TEXT NOT NULL,
+                        durationDays INTEGER NOT NULL,
+                        targetValue REAL,
+                        linkedHabitId INTEGER,
+                        createLinkedHabit INTEGER NOT NULL,
+                        note TEXT
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS challenge_checkins (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        userChallengeId INTEGER NOT NULL,
+                        dateString TEXT NOT NULL,
+                        completed INTEGER NOT NULL,
+                        value REAL,
+                        note TEXT,
+                        source TEXT NOT NULL
+                    )
+                    """.trimIndent()
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS " +
+                        "index_challenge_checkins_userChallengeId_dateString " +
+                        "ON challenge_checkins (userChallengeId, dateString)"
+                )
+            }
+        }
+
         fun getDatabase(context: Context): FitnessDatabase {
             return INSTANCE ?: synchronized(this) {
                 val builder = Room.databaseBuilder(
                     context.applicationContext,
                     FitnessDatabase::class.java,
                     "fitness_database"
-                ).addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
+                ).addMigrations(MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9)
                 if (BuildConfig.DEBUG) {
                     builder.fallbackToDestructiveMigration()
                 }

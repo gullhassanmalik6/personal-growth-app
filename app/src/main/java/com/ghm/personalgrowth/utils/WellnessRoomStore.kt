@@ -123,32 +123,61 @@ object WellnessRoomStore {
         }
     }
 
-    suspend fun saveHabitLines(dao: FitnessDao, habits: List<HabitLine>) {
+    /**
+     * Saves the habit list. Habits that already exist (matched by id, else by name) are
+     * updated in place so their ids stay stable for anything that links to them (challenges).
+     * Returns the saved lines with their real ids.
+     */
+    suspend fun saveHabitLines(dao: FitnessDao, habits: List<HabitLine>): List<HabitLine> {
         val today = dayFormat.format(Date())
-        val existing = dao.getAllHabits()
-        existing.forEach { dao.deleteHabit(it) }
+        val unmatched = dao.getAllHabits().toMutableList()
+        val saved = ArrayList<HabitLine>(habits.size)
         habits.forEach { line ->
-            val id = dao.insertHabit(
-                Habit(
-                    name = line.name,
-                    icon = listOf(line.detail, line.time, line.category).joinToString("\u001f"),
-                    targetFrequency = 7,
-                    currentStreak = if (line.done) 1 else 0,
-                    bestStreak = if (line.done) 1 else 0,
-                    lastCompletedDate = if (line.done) Date() else null
+            val match = unmatched.firstOrNull { line.id != 0L && it.id == line.id }
+                ?: unmatched.firstOrNull { it.name == line.name }
+            val icon = listOf(line.detail, line.time, line.category).joinToString("\u001f")
+            val id = if (match != null) {
+                unmatched.remove(match)
+                dao.updateHabit(
+                    match.copy(
+                        name = line.name,
+                        icon = icon,
+                        currentStreak = if (line.done) maxOf(match.currentStreak, 1) else 0,
+                        bestStreak = if (line.done) maxOf(match.bestStreak, 1) else match.bestStreak,
+                        lastCompletedDate = if (line.done) Date() else match.lastCompletedDate
+                    )
                 )
-            )
-            if (line.done) {
-                dao.insertHabitLog(
-                    HabitLog(
-                        habitId = id,
-                        dateString = today,
-                        isCompleted = true,
-                        note = null,
-                        timestamp = Date()
+                match.id
+            } else {
+                dao.insertHabit(
+                    Habit(
+                        name = line.name,
+                        icon = icon,
+                        targetFrequency = 7,
+                        currentStreak = if (line.done) 1 else 0,
+                        bestStreak = if (line.done) 1 else 0,
+                        lastCompletedDate = if (line.done) Date() else null
                     )
                 )
             }
+            val log = dao.getLogByHabitAndDate(id, today)
+            if (line.done) {
+                dao.insertHabitLog(
+                    HabitLog(
+                        id = log?.id ?: 0,
+                        habitId = id,
+                        dateString = today,
+                        isCompleted = true,
+                        note = log?.note,
+                        timestamp = Date()
+                    )
+                )
+            } else if (log != null && log.isCompleted) {
+                dao.insertHabitLog(log.copy(isCompleted = false, timestamp = Date()))
+            }
+            saved.add(line.copy(id = id))
         }
+        unmatched.forEach { dao.deleteHabit(it) }
+        return saved
     }
 }
