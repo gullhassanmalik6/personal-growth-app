@@ -13,8 +13,10 @@
         <item name="android:statusBarColor">@color/pg_bg</item>
         <item name="android:navigationBarColor">@color/pg_bg</item>
         <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
         <item name="android:fontFamily">sans-serif</item>
         <item name="materialButtonStyle">@style/Widget.PersonalGrowth.Button</item>
+        <item name="android:windowAnimationStyle">@style/Animation.PersonalGrowth</item>
     </style>
 
     <style name="Theme.PersonalGrowth" parent="Base.Theme.PersonalGrowth" />

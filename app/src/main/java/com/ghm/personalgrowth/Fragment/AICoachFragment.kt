@@ -105,10 +105,14 @@ class AICoachFragment : Fragment() {
 
         lifecycleScope.launch {
             try {
+                // Real stats from Room — never send invented/zero placeholders.
+                val dao = (requireActivity().application as MyApp)
+                    .fitnessDatabase.fitnessDao()
+                val habits = dao.getAllHabits()
                 val motivation = AICoachHelper.getMotivationalCoaching(
-                    daysTracked = 0,
-                    goalsAchieved = 0,
-                    currentStreak = 0
+                    daysTracked = dao.getStepsHistory("2000-01-01", 365).size,
+                    goalsAchieved = habits.count { it.currentStreak > 0 },
+                    currentStreak = habits.maxOfOrNull { it.currentStreak } ?: 0
                 )
                 binding.tvDailyMotivation.text = motivation
             } catch (e: Exception) {
@@ -190,12 +194,25 @@ class AICoachFragment : Fragment() {
                 val avgCalories = viewModel.totalCalories.value ?: 0.0
                 val avgProtein = viewModel.totalProtein.value ?: 0.0
                 
+                val dao = (requireActivity().application as MyApp)
+                    .fitnessDatabase.fitnessDao()
+                val weekAgo = java.text.SimpleDateFormat(
+                    "yyyy-MM-dd", java.util.Locale.US
+                ).format(java.util.Date(System.currentTimeMillis() - 7L * 24 * 3600 * 1000))
+                val today = java.text.SimpleDateFormat(
+                    "yyyy-MM-dd", java.util.Locale.US
+                ).format(java.util.Date())
+                val sleep = dao.getSleepHistory(weekAgo, 7)
+                val bmi = dao.getAllBMIRecords()
                 val analysis = AICoachHelper.analyzeWeeklyProgress(
                     avgCalories = avgCalories,
                     avgProtein = avgProtein,
-                    workoutDays = 0,
-                    avgSleep = 0.0,
-                    weightChange = 0.0
+                    workoutDays = dao.getWorkoutsInRange(weekAgo, today)
+                        .map { it.dateString }.distinct().size,
+                    avgSleep = if (sleep.isEmpty()) 0.0
+                        else sleep.map { it.sleepHours }.average(),
+                    weightChange = if (bmi.size >= 2)
+                        bmi.first().weight - bmi.last().weight else 0.0
                 )
                 showLoading(false)
                 showRecommendationDialog("📊 Weekly Progress Analysis", analysis)

@@ -40,6 +40,12 @@ const TRANSCRIBE_MODEL = process.env.OPENAI_TRANSCRIBE_MODEL || "whisper-1";
 const TTS_MODEL = process.env.OPENAI_TTS_MODEL || "gpt-4o-mini-tts";
 const TTS_VOICE = process.env.OPENAI_TTS_VOICE || "coral";
 
+const PROXY_AUTH_TOKEN = process.env.PROXY_AUTH_TOKEN || "";
+const RATE_LIMIT_PER_MIN = Number(process.env.RATE_LIMIT_PER_MIN || 60);
+const ALLOWED_MODELS = new Set(
+  (process.env.ALLOWED_MODELS || CHAT_MODEL).split(",").map((s) => s.trim()).filter(Boolean)
+);
+
 const app = express();
 app.use(helmet());
 app.use(
@@ -48,6 +54,36 @@ app.use(
   })
 );
 app.use(express.json({ limit: "4mb" }));
+
+// Abuse controls: this proxy spends the owner's OpenAI/Edamam quota, so it
+// must never be an open relay. Optional shared token (set PROXY_AUTH_TOKEN
+// here and AI_PROXY_TOKEN in the app build) + per-IP rate limit. A token
+// shipped in an app is extractable — it is friction, not authentication;
+// for scale, add Play Integrity / per-user auth in front of this service.
+const rateBuckets = new Map();
+app.use((req, res, next) => {
+  if (req.path === "/health") return next();
+  if (PROXY_AUTH_TOKEN && req.get("x-app-token") !== PROXY_AUTH_TOKEN) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  const now = Date.now();
+  const key = req.ip || "unknown";
+  const bucket = (rateBuckets.get(key) || []).filter((ts) => now - ts < 60_000);
+  if (bucket.length >= RATE_LIMIT_PER_MIN) {
+    return res.status(429).json({ error: "Too many requests" });
+  }
+  bucket.push(now);
+  rateBuckets.set(key, bucket);
+  return next();
+});
+
+function cappedModel(requested) {
+  return ALLOWED_MODELS.has(requested) ? requested : CHAT_MODEL;
+}
+function cappedMaxTokens(value, fallback = 900) {
+  const n = typeof value === "number" ? value : fallback;
+  return Math.min(Math.max(n, 1), 1500);
+}
 
 app.get("/health", (_req, res) => {
   res.json({
@@ -63,6 +99,10 @@ app.post("/v1/chat/completions", async (req, res) => {
   if (!OPENAI_API_KEY) {
     return res.status(503).json({ error: "OPENAI_API_KEY is not configured on the proxy" });
   }
+  const body = req.body || {};
+  if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 40) {
+    return res.status(400).json({ error: "messages array (1-40) is required" });
+  }
   try {
     const upstream = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
@@ -70,7 +110,12 @@ app.post("/v1/chat/completions", async (req, res) => {
         Authorization: `Bearer ${OPENAI_API_KEY}`,
         "Content-Type": "application/json"
       },
-      body: JSON.stringify(req.body || {})
+      body: JSON.stringify({
+        model: cappedModel(body.model),
+        messages: body.messages,
+        temperature: typeof body.temperature === "number" ? body.temperature : 0.7,
+        max_tokens: cappedMaxTokens(body.max_tokens, 700)
+      })
     });
     const text = await upstream.text();
     res
@@ -109,9 +154,9 @@ app.post("/v1/agent/turn", async (req, res) => {
   });
 
   const payload = {
-    model: body.model || CHAT_MODEL,
+    model: cappedModel(body.model),
     temperature: typeof body.temperature === "number" ? body.temperature : 0.4,
-    max_tokens: typeof body.max_tokens === "number" ? body.max_tokens : 900,
+    max_tokens: cappedMaxTokens(body.max_tokens),
     messages: [{ role: "system", content: system }, ...sanitizeMessages(messages)]
   };
   if (tools.length > 0) {
@@ -193,7 +238,7 @@ app.post("/v1/audio/speech", async (req, res) => {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: (req.body && req.body.model) || TTS_MODEL,
+        model: TTS_MODEL,
         voice: (req.body && req.body.voice) || TTS_VOICE,
         input: String(input).slice(0, 4000),
         response_format: "mp3"
