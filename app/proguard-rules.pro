@@ -22,3 +22,7 @@
 # Glide
 -keep public class * implements com.bumptech.glide.module.GlideModule
 -keep class * extends com.bumptech.glide.module.AppGlideModule { <init>(...); }
+
+# AI agent DTOs (Gson)
+-keep class com.ghm.personalgrowth.agent.** { *; }
+-keep class com.ghm.personalgrowth.challenges.** { *; }

@@ -15,6 +15,7 @@ object ApiConfig {
     val OPENAI_API_KEY: String get() = BuildConfig.OPENAI_API_KEY
     val PRIVACY_POLICY_URL: String get() = BuildConfig.PRIVACY_POLICY_URL
     val AI_PROXY_BASE_URL: String get() = BuildConfig.AI_PROXY_BASE_URL
+    val AI_PROXY_TOKEN: String get() = BuildConfig.AI_PROXY_TOKEN
 
     const val EDAMAM_PUBLIC_BASE_URL = "https://api.edamam.com/"
     const val OPENAI_BASE_URL = ApiRouting.OPENAI_DIRECT_BASE

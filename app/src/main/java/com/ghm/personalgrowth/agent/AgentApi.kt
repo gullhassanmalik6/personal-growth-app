@@ -19,6 +19,13 @@ interface AgentService {
 
 object AgentApi {
     private val client = OkHttpClient.Builder()
+        .addInterceptor { chain ->
+            val builder = chain.request().newBuilder()
+            if (ApiConfig.hasAiProxy() && ApiConfig.AI_PROXY_TOKEN.isNotBlank()) {
+                builder.header("X-App-Token", ApiConfig.AI_PROXY_TOKEN)
+            }
+            chain.proceed(builder.build())
+        }
         .connectTimeout(30, TimeUnit.SECONDS)
         .readTimeout(90, TimeUnit.SECONDS)
         .build()

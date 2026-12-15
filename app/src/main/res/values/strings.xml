@@ -14,7 +14,7 @@
     <string name="splash_feature_productive_title">Stay Productive</string>
     <string name="splash_feature_productive_body">Plan your day and achieve goals</string>
     <string name="splash_feature_ai_title">Get AI Powered Insights</string>
-    <string name="splash_feature_ai_body">Personalized guidance for a better you</string>
+    <string name="splash_feature_ai_body">Optional AI guidance for a better you</string>
     <string name="splash_get_started">Get Started   →</string>
     <string name="splash_have_account">Already have an account?</string>
     <string name="splash_sign_in">Sign In</string>
@@ -103,13 +103,13 @@
     <string name="onboarding_focus_title">Primary Focus</string>
     <string name="onboarding_focus_body">What would you like to focus on the most?</string>
     <string name="onboarding_privacy_title">Your data stays private</string>
-    <string name="onboarding_privacy_body">Your personal information is only used to create personalized plans and recommendations.</string>
+    <string name="onboarding_privacy_body">Your profile is stored on this device. If you use optional AI features, the data needed for that request is sent to our AI provider — see the Privacy Policy.</string>
     <string name="onboarding_name">Name</string>
     <string name="onboarding_age">Age</string>
     <string name="onboarding_gender">Gender</string>
     <string name="onboarding_height">Height</string>
     <string name="onboarding_weight">Weight</string>
-    <string name="onboarding_privacy">Your data stays private on your device and is only used to personalize your experience.</string>
+    <string name="onboarding_privacy">Your data is stored on this device. Optional AI features send only the data needed for that request — see the Privacy Policy.</string>
     <string name="onboarding_height_value">%1$s cm</string>
     <string name="onboarding_weight_value">%1$s kg</string>
     <string name="onboarding_invalid_number">Enter a valid number to continue.</string>
@@ -691,7 +691,7 @@
     <string name="timetable_reminder_channel">Timetable Notifications</string>
     <string name="timetable_reminder_channel_desc">Start alerts for timetable blocks</string>
     <string name="community_title">Community</string>
-    <string name="community_subtitle">Train with people who are building the same habits.</string>
+    <string name="community_subtitle">Pick local circles to focus your habits. Shared community features are not live yet.</string>
     <string name="community_circles">Circles</string>
     <string name="community_morning_title">Morning Movers</string>
     <string name="community_morning_body">Workouts, steps, and early check-ins</string>
@@ -704,7 +704,7 @@
     <string name="community_challenge_kicker">THIS WEEK</string>
     <string name="community_challenge_title">7-Day Consistency</string>
     <string name="community_challenge_body">Show up once a day. A workout, a meal log, or a glass of water all count.</string>
-    <string name="community_firebase_note">Membership is saved on this phone for now. Shared community data will move to Firebase later.</string>
+    <string name="community_firebase_note">Membership is saved on this phone only. There is no shared feed or other members yet.</string>
     <string name="drawer_open">Open menu</string>
     <string name="drawer_close">Close menu</string>
     <string name="nav_profile">Profile</string>
@@ -1042,5 +1042,5 @@
     <string name="agent_home_challenges_empty">No active challenges yet</string>
     <string name="agent_edit_transcript">Edit before sending</string>
     <string name="agent_retry">Retry</string>
-    <string name="agent_welcome">Hi — I can help with your schedule, tasks, habits, fitness, water, sleep and challenges. What would you like to do?</string>
+    <string name="agent_welcome">Hi — I can help with your schedule, tasks, habits, fitness, water, sleep and challenges. Messages and the app data needed to answer are sent to our AI provider. You can limit modules in AI Access. What would you like to do?</string>
 </resources>

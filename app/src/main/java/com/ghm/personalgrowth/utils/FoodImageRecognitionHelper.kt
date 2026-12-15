@@ -56,7 +56,7 @@ object FoodImageRecognitionHelper {
                 )
                 
                 val request = OpenAIRequest(
-                    model = "gpt-4-vision-preview",
+                    model = "gpt-4o-mini",
                     messages = listOf(
                         VisionMessage(role = "user", content = content)
                     ),
@@ -108,7 +108,7 @@ object FoodImageRecognitionHelper {
                 """.trimIndent()
                 
                 val request = OpenAIRequest(
-                    model = "gpt-3.5-turbo",
+                    model = "gpt-4o-mini",
                     messages = listOf(
                         VisionMessage(role = "user", content = prompt)
                     )

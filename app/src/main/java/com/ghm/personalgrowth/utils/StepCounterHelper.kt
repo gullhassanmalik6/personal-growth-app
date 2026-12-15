@@ -34,7 +34,13 @@ class StepCounterHelper(
     
     private val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
     private var initialStepCount: Int? = null
-    private var todaySteps = 0
+    @Volatile private var todaySteps = 0
+    // Sensor events can arrive before the async DB load finishes; buffer them
+    // so the load cannot overwrite/double-count today's steps.
+    @Volatile private var loaded = false
+    @Volatile private var pendingSteps = 0
+    @Volatile private var currentDate: String = dateFormat.format(Date())
+    private var lastSaveAt = 0L
     
     init {
         loadTodaySteps()
@@ -73,24 +79,37 @@ class StepCounterHelper(
                     initialStepCount = totalSteps
                 }
                 
-                // Calculate steps since app started
-                val stepsSinceStart = totalSteps - (initialStepCount ?: 0)
-                todaySteps += stepsSinceStart
+                // Date rollover while the app stays open: start a fresh day.
+                val today = dateFormat.format(Date())
+                if (today != currentDate) {
+                    currentDate = today
+                    todaySteps = 0
+                    pendingSteps = 0
+                    loaded = true
+                }
+                // Calculate steps since last sensor event
+                val stepsSinceStart = (totalSteps - (initialStepCount ?: totalSteps))
+                    .coerceAtLeast(0)
+                if (loaded) todaySteps += stepsSinceStart else pendingSteps += stepsSinceStart
                 initialStepCount = totalSteps
                 
                 // Update LiveData
-                _stepCount.postValue(todaySteps)
+                _stepCount.postValue(todaySteps + pendingSteps)
                 
                 // Calculate calories (approximate: 0.04 calories per step)
-                val calories = todaySteps * 0.04
+                val calories = (todaySteps + pendingSteps) * 0.04
                 _caloriesBurned.postValue(calories)
                 
                 // Calculate distance (approximate: 0.762 meters per step)
-                val distanceKm = (todaySteps * 0.762) / 1000
+                val distanceKm = ((todaySteps + pendingSteps) * 0.762) / 1000
                 _distance.postValue(distanceKm)
                 
-                // Save to database
-                saveSteps()
+                // Save to database (throttled; sensor fires frequently)
+                val now = System.currentTimeMillis()
+                if (loaded && now - lastSaveAt >= 5_000L) {
+                    lastSaveAt = now
+                    saveSteps()
+                }
             }
         }
     }
@@ -103,12 +122,12 @@ class StepCounterHelper(
         CoroutineScope(Dispatchers.IO).launch {
             val dateString = dateFormat.format(Date())
             val record = database.fitnessDao().getStepsByDate(dateString)
-            if (record != null) {
-                todaySteps = record.steps
-                _stepCount.postValue(todaySteps)
-                _caloriesBurned.postValue(record.calories ?: 0.0)
-                _distance.postValue(record.distance ?: 0.0)
-            }
+            todaySteps = (record?.steps ?: 0) + pendingSteps
+            pendingSteps = 0
+            loaded = true
+            _stepCount.postValue(todaySteps)
+            _caloriesBurned.postValue(todaySteps * 0.04)
+            _distance.postValue((todaySteps * 0.762) / 1000)
         }
     }
     

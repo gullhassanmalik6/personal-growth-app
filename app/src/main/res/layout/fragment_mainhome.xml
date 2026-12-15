@@ -610,7 +610,8 @@
                 <TextView
                     android:id="@+id/agentTalkButton"
                     android:layout_width="match_parent"
-                    android:layout_height="42dp"
+                    android:layout_height="52dp"
+                    android:foreground="?attr/selectableItemBackground"
                     android:layout_marginTop="12dp"
                     android:background="@drawable/bg_fitness_tab_on"
                     android:gravity="center"
@@ -632,8 +633,10 @@
 
                         <TextView
                             android:id="@+id/agentTypeCommand"
+                            android:minHeight="48dp"
+                            android:foreground="?attr/selectableItemBackground"
                             android:layout_width="wrap_content"
-                            android:layout_height="34dp"
+                            android:layout_height="48dp"
                             android:background="@drawable/bg_plan_day_off"
                             android:gravity="center"
                             android:paddingStart="12dp"
@@ -644,8 +647,10 @@
 
                         <TextView
                             android:id="@+id/agentPlanWeek"
+                            android:minHeight="48dp"
+                            android:foreground="?attr/selectableItemBackground"
                             android:layout_width="wrap_content"
-                            android:layout_height="34dp"
+                            android:layout_height="48dp"
                             android:layout_marginStart="8dp"
                             android:background="@drawable/bg_plan_day_off"
                             android:gravity="center"
@@ -657,8 +662,10 @@
 
                         <TextView
                             android:id="@+id/agentAddTask"
+                            android:minHeight="48dp"
+                            android:foreground="?attr/selectableItemBackground"
                             android:layout_width="wrap_content"
-                            android:layout_height="34dp"
+                            android:layout_height="48dp"
                             android:layout_marginStart="8dp"
                             android:background="@drawable/bg_plan_day_off"
                             android:gravity="center"
@@ -670,8 +677,10 @@
 
                         <TextView
                             android:id="@+id/agentManageHabits"
+                            android:minHeight="48dp"
+                            android:foreground="?attr/selectableItemBackground"
                             android:layout_width="wrap_content"
-                            android:layout_height="34dp"
+                            android:layout_height="48dp"
                             android:layout_marginStart="8dp"
                             android:background="@drawable/bg_plan_day_off"
                             android:gravity="center"
@@ -689,6 +698,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
+                    android:minHeight="48dp"
+                    android:gravity="center_vertical"
                     android:paddingTop="4dp"
                     android:paddingBottom="2dp"
                     android:text="@string/today_coach_title"
