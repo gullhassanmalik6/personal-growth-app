@@ -1,7 +1,20 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
     <style name="Base.Theme.PersonalGrowth" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+        <item name="colorPrimary">@color/pg_blue</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/pg_navy</item>
+        <item name="colorOnSecondary">@color/pg_bg</item>
+        <item name="colorSurface">@color/pg_surface</item>
+        <item name="colorOnSurface">@color/pg_navy</item>
+        <item name="android:colorBackground">@color/pg_bg</item>
+        <item name="colorOnBackground">@color/pg_navy</item>
+        <item name="colorError">@color/pg_danger</item>
+        <item name="android:statusBarColor">@color/pg_bg</item>
+        <item name="android:navigationBarColor">@color/pg_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="materialButtonStyle">@style/Widget.PersonalGrowth.Button</item>
+        <item name="android:windowAnimationStyle">@style/Animation.PersonalGrowth</item>
     </style>
 </resources>

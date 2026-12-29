@@ -45,6 +45,7 @@ android {
         buildConfigField("String", "EDAMAM_APP_KEY", "\"${prop("EDAMAM_APP_KEY")}\"")
         buildConfigField("String", "PRIVACY_POLICY_URL", "\"${prop("PRIVACY_POLICY_URL")}\"")
         buildConfigField("String", "AI_PROXY_BASE_URL", "\"${prop("AI_PROXY_BASE_URL")}\"")
+        buildConfigField("String", "AI_PROXY_TOKEN", "\"${prop("AI_PROXY_TOKEN")}\"")
     }
 
     signingConfigs {

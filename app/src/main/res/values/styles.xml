@@ -80,4 +80,10 @@
         <item name="android:trackTint">@color/seekbar_track_color</item>
         <item name="android:minHeight">@dimen/pg_touch_min</item>
     </style>
+    <style name="Animation.PersonalGrowth" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/pg_fade_in</item>
+        <item name="android:activityOpenExitAnimation">@anim/pg_fade_out</item>
+        <item name="android:activityCloseEnterAnimation">@anim/pg_fade_in</item>
+        <item name="android:activityCloseExitAnimation">@anim/pg_fade_out</item>
+    </style>
 </resources>

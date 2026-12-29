@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark palette: same design tokens, dark values. Layouts/drawables reference
+     tokens (pg_*), so screens adapt without per-layout changes. -->
+<resources>
+    <color name="pg_bg">#0B1220</color>
+    <color name="pg_surface">#162033</color>
+    <color name="pg_navy">#E8EEF7</color>
+    <color name="pg_blue">#3B82F6</color>
+    <color name="pg_text">#B6C2D4</color>
+    <color name="pg_muted">#94A3B8</color>
+    <color name="pg_track">#26344D</color>
+    <color name="pg_stroke">#26344D</color>
+    <color name="pg_danger_bg">#3D1F24</color>
+    <color name="pg_warning_bg">#3D2A12</color>
+    <color name="pg_warning_text">#FDBA74</color>
+    <color name="pg_success_bg">#123524</color>
+    <color name="pg_success_soft">#14532D</color>
+    <color name="pg_soft">#1E2C44</color>
+    <color name="pg_canvas">#0E1729</color>
+    <color name="pg_soft_blue">#1E3A5F</color>
+    <color name="pg_soft_blue_fill">#1B3050</color>
+    <color name="pg_amber_soft">#3D2E12</color>
+    <color name="pg_purple_soft">#2E2450</color>
+    <color name="pg_rose_soft">#3D1F2E</color>
+    <color name="pg_red_soft">#3D1F24</color>
+    <color name="pg_yellow_soft">#3A3112</color>
+    <color name="pg_warm_tint">#33261A</color>
+    <color name="pg_chip_bg">#1E3355</color>
+    <color name="pg_border_soft">#26344D</color>
+    <color name="goal_lose_bg">#123524</color>
+    <color name="goal_muscle_bg">#3D2E12</color>
+    <color name="goal_fitness_bg">#1B3050</color>
+    <color name="goal_sleep_bg">#2E2450</color>
+    <color name="goal_habits_bg">#3D1F2E</color>
+    <color name="goal_focus_bg">#232A52</color>
+</resources>

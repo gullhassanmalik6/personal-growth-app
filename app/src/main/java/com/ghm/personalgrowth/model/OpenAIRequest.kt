@@ -3,7 +3,7 @@ package com.ghm.personalgrowth.model
 import com.google.gson.annotations.SerializedName
 
 data class OpenAIRequest(
-    @SerializedName("model") val model: String = "gpt-3.5-turbo",
+    @SerializedName("model") val model: String = "gpt-4o-mini",
     @SerializedName("messages") val messages: List<VisionMessage>,
     @SerializedName("temperature") val temperature: Double = 0.7,
     @SerializedName("max_tokens") val max_tokens: Int = 500

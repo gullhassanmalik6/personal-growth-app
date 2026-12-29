@@ -4,9 +4,9 @@
     <color name="pg_bg">#F5F8FD</color>
     <color name="pg_surface">#FFFFFF</color>
     <color name="pg_navy">#122033</color>
-    <color name="pg_blue">#2F6BFF</color>
+    <color name="pg_blue">#2563EB</color>
     <color name="pg_text">#5E6A7D</color>
-    <color name="pg_muted">#8B95A5</color>
+    <color name="pg_muted">#64748B</color>
     <color name="pg_track">#E4E9F2</color>
     <color name="pg_stroke">#EEF2F7</color>
     <color name="pg_danger">#DC2626</color>

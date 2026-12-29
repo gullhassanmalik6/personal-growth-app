@@ -8,5 +8,7 @@ EDAMAM_APP_ID=
 EDAMAM_APP_KEY=
 # Optional production backend that holds secrets (recommended for release builds)
 AI_PROXY_BASE_URL=
+# Optional shared token matching proxy PROXY_AUTH_TOKEN (abuse friction, not a secret)
+AI_PROXY_TOKEN=
 # Public HTTPS URL required by Play Console Data safety / Privacy policy field
 PRIVACY_POLICY_URL=https://YOUR_USERNAME.github.io/personalgrowth-privacy/

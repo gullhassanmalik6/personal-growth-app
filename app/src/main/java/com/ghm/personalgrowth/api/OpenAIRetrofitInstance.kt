@@ -15,6 +15,9 @@ object OpenAIRetrofitInstance {
         val builder = chain.request().newBuilder()
             .header("Content-Type", "application/json")
         // Proxy mode: backend owns auth. Direct mode: attach local key for dev only.
+        if (ApiConfig.hasAiProxy() && ApiConfig.AI_PROXY_TOKEN.isNotBlank()) {
+            builder.header("X-App-Token", ApiConfig.AI_PROXY_TOKEN)
+        }
         if (!ApiConfig.hasAiProxy()) {
             val key = BuildConfig.OPENAI_API_KEY
             if (key.isNotBlank()) {

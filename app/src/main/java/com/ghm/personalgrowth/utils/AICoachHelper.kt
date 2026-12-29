@@ -47,7 +47,7 @@ object AICoachHelper {
                 """.trimIndent()
                 
                 val request = OpenAIRequest(
-                    model = "gpt-3.5-turbo",
+                    model = "gpt-4o-mini",
                     messages = listOf(
                         VisionMessage("system", "You are an expert fitness coach providing personalized workout advice."),
                         VisionMessage("user", prompt)
@@ -105,7 +105,7 @@ object AICoachHelper {
                 """.trimIndent()
                 
                 val request = OpenAIRequest(
-                    model = "gpt-3.5-turbo",
+                    model = "gpt-4o-mini",
                     messages = listOf(
                         VisionMessage("system", "You are an expert nutritionist creating personalized meal plans."),
                         VisionMessage("user", prompt)
@@ -139,10 +139,10 @@ object AICoachHelper {
                 val prompt = """
                     As a motivational fitness coach, provide an encouraging message for this user:
                     
-                    Progress:
-                    - Days tracked: $daysTracked
-                    - Goals achieved: $goalsAchieved
-                    - Current streak: $currentStreak days
+                    Progress (only known values are listed):
+                    ${if (daysTracked > 0) "- Days tracked: $daysTracked" else ""}
+                    ${if (goalsAchieved > 0) "- Habits with an active streak: $goalsAchieved" else ""}
+                    ${if (currentStreak > 0) "- Current streak: $currentStreak days" else "- Just getting started"}
                     ${if (challenges.isNotBlank()) "- Challenges: $challenges" else ""}
                     
                     Provide:
@@ -154,7 +154,7 @@ object AICoachHelper {
                 """.trimIndent()
                 
                 val request = OpenAIRequest(
-                    model = "gpt-3.5-turbo",
+                    model = "gpt-4o-mini",
                     messages = listOf(
                         VisionMessage("system", "You are an enthusiastic fitness coach providing daily motivation."),
                         VisionMessage("user", prompt)
@@ -206,7 +206,7 @@ object AICoachHelper {
                 """.trimIndent()
                 
                 val request = OpenAIRequest(
-                    model = "gpt-3.5-turbo",
+                    model = "gpt-4o-mini",
                     messages = listOf(
                         VisionMessage("system", "You are a data-driven fitness analyst providing weekly progress insights."),
                         VisionMessage("user", prompt)
@@ -246,7 +246,7 @@ object AICoachHelper {
                 """.trimIndent()
                 
                 val request = OpenAIRequest(
-                    model = "gpt-3.5-turbo",
+                    model = "gpt-4o-mini",
                     messages = listOf(
                         VisionMessage("system", "You are a certified personal trainer providing exercise guidance."),
                         VisionMessage("user", prompt)
